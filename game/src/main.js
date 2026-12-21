@@ -54,6 +54,7 @@ function createState() {
     hatchGlow: false,
     doorOpen: false,
     timer: 0,
+    timerFrozen: false,
     hintsUsed: 0,
     hintLevels: {},
     message: null,
@@ -792,7 +793,7 @@ function roundRect(ctx,x,y,w,h,r){
 }
 
 function update(dt) {
-  if (state.phase === 'play' && !state.paused && !state.journalOpen && !state.helpOpen) {
+  if (state.phase === 'play' && !state.paused && !state.journalOpen && !state.helpOpen && !state.timerFrozen) {
     state.timer += dt/1000;
   }
 }

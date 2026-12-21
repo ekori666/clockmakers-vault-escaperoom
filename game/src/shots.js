@@ -29,6 +29,7 @@ export function applyShot(s, name) {
   s.zoomType = null;
   s.objectiveOverride = null;
   s.timer = 0;
+  s.timerFrozen = true;
   s.hintsUsed = 0;
 
   const mark = (ids) => ids.forEach(id => s.foundClues.add(id));
