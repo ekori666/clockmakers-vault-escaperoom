@@ -76,9 +76,9 @@ export function drawInventory(ctx, s, canvasW, canvasH) {
   ctx.textAlign = 'left';
   ctx.fillText('Inventory (click to select, then click a target)', 14, y+16);
 
-  const slotSize = 46;
+  const slotSize = 52;
   const startX = 14;
-  const slotY = y + 26;
+  const slotY = y + 24;
   s.itemRects = [];
   s.items.forEach((id, i) => {
     const x = startX + i*(slotSize+10);
@@ -93,10 +93,10 @@ export function drawInventory(ctx, s, canvasW, canvasH) {
     roundRect(ctx, x, slotY, slotSize, slotSize, 8);
     ctx.stroke();
     drawIcon(ctx, id, x+slotSize/2, slotY+slotSize/2-4, 22);
-    ctx.font = '10px system-ui, sans-serif';
+    ctx.font = '9px system-ui, sans-serif';
     ctx.fillStyle = '#e8d9b8';
     ctx.textAlign = 'center';
-    ctx.fillText(itemDef(id).name, x+slotSize/2, slotY+slotSize-4);
+    ctx.fillText(itemDef(id).name, x+slotSize/2, slotY+slotSize-6);
   });
   // empty slots
   const totalSlots = TOOL_COUNT;

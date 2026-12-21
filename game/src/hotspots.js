@@ -1,8 +1,8 @@
 // Hotspot rectangles in canvas coordinates (1280x720).
 export const HOTSPOTS = [
   { id: 'clock',     label: 'Wall clock',       x: 150, y: 120, w: 260, h: 260 },
-  { id: 'poster',    label: 'Blueprint poster', x: 560, y: 70,  w: 260, h: 200 },
-  { id: 'books',     label: 'Bookshelf',        x: 1040, y: 60,  w: 200, h: 140 },
+  { id: 'poster',    label: 'Blueprint poster', x: 480, y: 60,  w: 260, h: 200 },
+  { id: 'books',     label: 'Bookshelf',        x: 830, y: 60,  w: 220, h: 120 },
   { id: 'rug',       label: 'Rug',              x: 470, y: 540, w: 340, h: 150 },
   { id: 'drawer',    label: 'Workbench drawer', x: 120, y: 560, w: 180, h: 90  },
   { id: 'vent',      label: 'Vent grille',      x: 70,  y: 430, w: 120, h: 90  },

@@ -473,12 +473,13 @@ function drawHUD() {
     // derivation hints
     if (state.foundClues.has('clock') && state.foundClues.has('poster')) {
       ctx.fillStyle='#ffd36a'; ctx.font='italic 12px system-ui';
-      ctx.fillText('Derivation: poster digits (0,7)', jx+16, yy+10);
-      ctx.fillText('+ clock minutes (15) = 0715', jx+16, yy+26);
+      ctx.font='11px system-ui';
+      ctx.fillText('Derivation: poster digits (0,7)', jx+16, yy+12);
+      ctx.fillText('+ clock minutes (15) = 0715', jx+16, yy+30);
     }
     if (state.foundClues.has('books') && state.foundClues.has('poster')) {
       ctx.fillStyle='#ffd36a'; ctx.font='italic 12px system-ui';
-      ctx.fillText('Dial: 12 (left), 34 (right), 56 (left)', jx+16, yy+28);
+      ctx.fillText('Dial: 12 (left), 34 (right), 56 (left)', jx+16, yy+48);
     }
   }
 
@@ -505,7 +506,7 @@ function drawHUD() {
   for (const f of state.flyItems) {
     f.t += 0.03;
     const invX = 14 + state.items.indexOf(f.id)*(52+10) + 26;
-    const invY = H - 96 + 26 + 23;
+    const invY = H - 96 + 24 + 26;
     const x = f.from.x + (invX - f.from.x)*f.t;
     const y = f.from.y + (invY - f.from.y)*f.t;
     const scale = 1 - f.t*0.4;

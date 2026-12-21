@@ -232,7 +232,7 @@ function drawWallDecor(ctx){
 }
 
 function drawPoster(ctx,s){
-  const x=560,y=70,w=260,h=200;
+  const x=480,y=60,w=260,h=200;
   const g=ctx.createLinearGradient(x,y,x+w,y+h);
   g.addColorStop(0,'#e8d9a8');
   g.addColorStop(1,'#c9b882');
@@ -276,7 +276,7 @@ function drawPoster(ctx,s){
 }
 
 function drawBooks(ctx,s){
-  const x=1040,y=60,w=200,h=140;
+  const x=830,y=60,w=220,h=120;
   // shelf back
   ctx.fillStyle='#3a2416';
   ctx.fillRect(x-6,y-6,w+12,h+12);
@@ -491,6 +491,17 @@ function drawWorkbench(ctx,s,t){
   ctx.fillStyle='rgba(242,230,201,0.7)';
   ctx.fillRect(x+320,y+20,60,40);
   ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.strokeRect(x+320,y+20,60,40);
+  // jars
+  ctx.fillStyle='rgba(200,220,230,0.5)';
+  for(let i=0;i<3;i++){
+    ctx.beginPath(); ctx.arc(x+120+i*34,y+34,12,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.stroke();
+  }
+  // tools
+  ctx.fillStyle='#8a8a95';
+  ctx.fillRect(x+30,y+26,40,8);
+  ctx.fillStyle='#c97a2b';
+  ctx.fillRect(x+40,y+34,12,24);
   // drawer
   ctx.fillStyle='#3a2a1e';
   ctx.fillRect(x+120,y+92,180,62);
@@ -567,18 +578,24 @@ function drawPlant(ctx,s,t){
   ctx.moveTo(x+10,y+h-20); ctx.lineTo(x+w-10,y+h-20); ctx.lineTo(x+w-20,y+h); ctx.lineTo(x+20,y+h); ctx.closePath(); ctx.fill();
   ctx.fillStyle='#5a3418';
   ctx.fillRect(x+14,y+h-24,w-28,8);
+  // pot rim
+  ctx.fillStyle='#8a5a34';
+  ctx.fillRect(x+8,y+h-28,w-16,6);
   // soil
   ctx.fillStyle='#2a1e14';
   ctx.fillRect(x+16,y+h-26,w-32,6);
   // leaves
   const sway=Math.sin(t*0.002)*4;
-  ctx.fillStyle='#3a8a5a';
-  ctx.beginPath(); ctx.ellipse(x+w/2+sway, y+38, 36, 62, 0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#2f7a4a';
+  ctx.beginPath(); ctx.ellipse(x+w/2+sway, y+38, 38, 64, 0,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#4aa06a';
-  ctx.beginPath(); ctx.ellipse(x+w/2-14+sway, y+60, 24, 42, -0.4,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(x+w/2+18+sway, y+56, 22, 38, 0.4,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+w/2-16+sway, y+60, 26, 44, -0.45,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+w/2+20+sway, y+58, 24, 40, 0.45,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#2a6a4a';
-  ctx.beginPath(); ctx.ellipse(x+w/2+sway, y+24, 16, 20, 0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+w/2+sway, y+24, 18, 22, 0,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#6ab080';
+  ctx.beginPath(); ctx.ellipse(x+w/2-8+sway, y+46, 12, 18, -0.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+w/2+12+sway, y+50, 12, 18, 0.3,0,Math.PI*2); ctx.fill();
 }
 
 function drawClock(ctx,s,t){
