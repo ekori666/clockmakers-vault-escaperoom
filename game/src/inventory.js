@@ -1,115 +1,111 @@
-import { ITEMS, TOOL_COUNT } from './data.js';
-
-export function hasItem(s, id) { return s.items.includes(id); }
-
-export function addItem(s, id, flyFrom) {
-  if (s.items.includes(id)) return false;
-  s.items.push(id);
-  if (flyFrom) s.flyItems.push({ id, from: flyFrom, t: 0 });
-  return true;
-}
-
-export function removeItem(s, id) {
-  const i = s.items.indexOf(id);
-  if (i >= 0) s.items.splice(i, 1);
-}
+import { ITEMS } from './data.js';
 
 export function itemDef(id) { return ITEMS.find(i => i.id === id); }
 
-export function drawIcon(ctx, id, x, y, size) {
+export function addItem(state, id, from) {
+  if (state.items.includes(id)) return;
+  state.items.push(id);
+  if (from) state.flyItems = state.flyItems || [];
+  if (from) state.flyItems.push({ id, from, t: 0 });
+}
+
+export function removeItem(state, id) {
+  state.items = state.items.filter(x => x !== id);
+}
+
+export function hasItem(state, id) { return state.items.includes(id); }
+
+export function drawIcon(ctx, id, cx, cy, size) {
   const def = itemDef(id);
   ctx.save();
-  ctx.translate(x, y);
-  // simple icon shapes
+  ctx.translate(cx, cy);
+  const s = size;
+  ctx.fillStyle = def ? def.color : '#888';
   if (id === 'brassKey') {
-    ctx.fillStyle = def.color;
-    ctx.beginPath(); ctx.arc(0,0,size*0.35,0,Math.PI*2); ctx.fill();
-    ctx.fillRect(size*0.25, -size*0.1, size*0.6, size*0.2);
-    ctx.fillRect(size*0.7, -size*0.25, size*0.15, size*0.5);
-  } else if (id === 'screwdriver') {
-    ctx.fillStyle = '#8a8a95';
-    ctx.fillRect(-size*0.15, -size*0.7, size*0.3, size*1.0);
-    ctx.fillStyle = '#c97a2b';
-    ctx.fillRect(-size*0.25, size*0.2, size*0.5, size*0.25);
-  } else if (id === 'fuse') {
-    ctx.fillStyle = def.color;
-    ctx.fillRect(-size*0.15, -size*0.5, size*0.3, size*1.0);
-    ctx.fillStyle = '#333';
-    ctx.fillRect(-size*0.05, -size*0.6, size*0.1, size*0.2);
-  } else if (id === 'note') {
-    ctx.fillStyle = def.color;
-    ctx.fillRect(-size*0.5, -size*0.4, size*1.0, size*0.8);
-    ctx.strokeStyle = '#8a7a5a'; ctx.strokeRect(-size*0.5,-size*0.4,size*1.0,size*0.8);
-    ctx.beginPath(); ctx.moveTo(-size*0.3,-size*0.1); ctx.lineTo(size*0.3,-size*0.1); ctx.moveTo(-size*0.3,size*0.15); ctx.lineTo(size*0.2,size*0.15); ctx.stroke();
-  } else if (id === 'magnifier') {
-    ctx.strokeStyle = def.color; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(0,0,size*0.35,0,Math.PI*2); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(size*0.25,size*0.25); ctx.lineTo(size*0.6,size*0.6); ctx.stroke();
-  } else if (id === 'gearCrank') {
-    ctx.fillStyle = def.color;
-    ctx.beginPath(); ctx.arc(0,0,size*0.4,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#5a3a1a';
-    ctx.fillRect(-size*0.1,-size*0.7,size*0.2,size*0.4);
-  } else if (id === 'vaultKey') {
-    ctx.fillStyle = def.color;
-    ctx.beginPath(); ctx.arc(0,0,size*0.3,0,Math.PI*2); ctx.fill();
-    ctx.fillRect(size*0.2,-size*0.08,size*0.6,size*0.16);
-    ctx.fillRect(size*0.65,-size*0.2,size*0.12,size*0.4);
+    ctx.fillRect(-s*0.35, -s*0.1, s*0.7, s*0.2);
+    ctx.beginPath(); ctx.arc(-s*0.35, 0, s*0.18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.08,0,Math.PI*2); ctx.fill();
+  } else if (id === 'wrench') {
+    ctx.fillRect(-s*0.4, -s*0.08, s*0.8, s*0.16);
+    ctx.beginPath(); ctx.arc(-s*0.4,0,s*0.18,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s*0.35,0,s*0.12,0,Math.PI*2); ctx.fill();
+  } else if (id === 'fuseCell') {
+    ctx.fillRect(-s*0.25, -s*0.4, s*0.5, s*0.8);
+    ctx.fillStyle = '#ffcc66'; ctx.fillRect(-s*0.15, -s*0.3, s*0.3, s*0.2);
+    ctx.fillStyle = '#ffcc66'; ctx.fillRect(-s*0.15, s*0.1, s*0.3, s*0.2);
+  } else if (id === 'diveNote') {
+    ctx.fillRect(-s*0.3, -s*0.35, s*0.6, s*0.7);
+    ctx.fillStyle = '#3a2a1e'; ctx.fillRect(-s*0.2, -s*0.2, s*0.4, 0.08*s);
+    ctx.fillRect(-s*0.2, 0, s*0.4, 0.08*s);
+  } else if (id === 'loupe') {
+    ctx.strokeStyle = def.color; ctx.lineWidth = Math.max(2, s*0.1);
+    ctx.beginPath(); ctx.arc(0,0,s*0.32,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(s*0.22,s*0.22); ctx.lineTo(s*0.45,s*0.45); ctx.stroke();
+  } else if (id === 'valveHandle') {
+    ctx.beginPath(); ctx.arc(0,0,s*0.22,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0,0,s*0.08,0,Math.PI*2); ctx.fill();
+    ctx.fillRect(-s*0.05, -s*0.4, s*0.1, s*0.8);
+  } else if (id === 'sonarStylus') {
+    ctx.fillRect(-s*0.08, -s*0.4, s*0.16, s*0.8);
+    ctx.beginPath(); ctx.arc(0, -s*0.4, s*0.12, 0, Math.PI*2); ctx.fill();
+  } else if (id === 'winchCrank') {
+    ctx.fillRect(-s*0.4, -s*0.06, s*0.8, s*0.12);
+    ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.16,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s*0.35,0,s*0.16,0,Math.PI*2); ctx.fill();
+  } else if (id === 'hatchKey') {
+    ctx.fillRect(-s*0.35, -s*0.1, s*0.7, s*0.2);
+    ctx.beginPath(); ctx.arc(-s*0.35, 0, s*0.18, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.08,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = def.color; ctx.fillRect(s*0.25, -s*0.06, s*0.15, s*0.12);
+  } else {
+    ctx.beginPath(); ctx.arc(0,0,s*0.3,0,Math.PI*2); ctx.fill();
   }
   ctx.restore();
 }
 
-export function drawInventory(ctx, s, canvasW, canvasH) {
-  const barH = 96;
-  const y = canvasH - barH;
-  // bar
-  const grad = ctx.createLinearGradient(0,y,0,canvasH);
-  grad.addColorStop(0,'rgba(20,16,12,0.85)');
-  grad.addColorStop(1,'rgba(10,8,6,0.95)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0,y,canvasW,barH);
-  ctx.strokeStyle = 'rgba(180,140,80,0.5)'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvasW,y); ctx.stroke();
+export function drawInventory(ctx, state, W, H) {
+  const barH = 104;
+  const y = H - barH;
+  ctx.fillStyle = 'rgba(8,14,22,0.88)';
+  ctx.fillRect(0, y, W, barH);
+  ctx.strokeStyle = 'rgba(80,160,200,0.3)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('Inventory (click to select, then click a target)', 14, y + 16);
 
-  ctx.font = '12px system-ui, sans-serif';
-  ctx.fillStyle = '#c9b89a';
-  ctx.textAlign = 'left';
-  ctx.fillText('Inventory (click to select, then click a target)', 14, y+16);
-
-  const slotSize = 52;
+  const slotSize = 56;
   const startX = 14;
   const slotY = y + 24;
-  s.itemRects = [];
-  s.items.forEach((id, i) => {
-    const x = startX + i*(slotSize+10);
-    const rect = { x, y: slotY, w: slotSize, h: slotSize, id };
-    s.itemRects.push(rect);
-    const selected = s.selectedItemId === id;
-    ctx.fillStyle = selected ? 'rgba(212,160,23,0.35)' : 'rgba(60,50,40,0.7)';
-    roundRect(ctx, x, slotY, slotSize, slotSize, 8);
-    ctx.fill();
-    ctx.strokeStyle = selected ? '#ffd36a' : 'rgba(180,140,80,0.4)';
-    ctx.lineWidth = selected ? 3 : 1.5;
-    roundRect(ctx, x, slotY, slotSize, slotSize, 8);
-    ctx.stroke();
-    drawIcon(ctx, id, x+slotSize/2, slotY+slotSize/2-4, 22);
-    ctx.font = '9px system-ui, sans-serif';
-    ctx.fillStyle = '#e8d9b8';
-    ctx.textAlign = 'center';
-    ctx.fillText(itemDef(id).name, x+slotSize/2, slotY+slotSize-6);
-  });
-  // empty slots
-  const totalSlots = TOOL_COUNT;
-  for (let i = s.items.length; i < totalSlots; i++) {
-    const x = startX + i*(slotSize+10);
-    ctx.strokeStyle = 'rgba(120,100,70,0.25)';
-    ctx.lineWidth = 1;
-    roundRect(ctx, x, slotY, slotSize, slotSize, 8);
-    ctx.stroke();
+  const step = slotSize + 10;
+  state.itemRects = [];
+  let i = 0;
+  for (const id of state.items) {
+    const x = startX + i * step;
+    const sel = state.selectedItemId === id;
+    ctx.fillStyle = sel ? 'rgba(60,120,160,0.55)' : 'rgba(20,30,40,0.7)';
+    roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.fill();
+    ctx.strokeStyle = sel ? '#7fd1e8' : 'rgba(80,160,200,0.4)';
+    ctx.lineWidth = sel ? 2.5 : 1.2;
+    roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.stroke();
+    drawIcon(ctx, id, x + slotSize/2, slotY + slotSize/2 - 4, 26);
+    ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(itemDef(id).name, x + slotSize/2, slotY + slotSize + 12);
+    state.itemRects.push({ id, x, y: slotY, w: slotSize, h: slotSize });
+    i++;
   }
+  // empty slots up to TOOL_COUNT
+  for (; i < 9; i++) {
+    const x = startX + i * step;
+    ctx.fillStyle = 'rgba(20,30,40,0.35)';
+    roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.fill();
+    ctx.strokeStyle = 'rgba(80,160,200,0.2)'; ctx.lineWidth = 1;
+    roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.stroke();
+  }
+  // ensure enough slots for 9 tools
+  // (no-op)
 }
 
-function roundRect(ctx, x, y, w, h, r) {
+function roundRect(ctx,x,y,w,h,r){
   ctx.beginPath();
   ctx.moveTo(x+r,y);
   ctx.lineTo(x+w-r,y);

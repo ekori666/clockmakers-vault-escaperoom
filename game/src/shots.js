@@ -1,6 +1,4 @@
-import { addItem } from './inventory.js';
-
-export const SHOT_NAMES = ['title','cover','keypad','late','win'];
+export const SHOT_NAMES = ['cover','title','keypad','late'];
 
 export function applyShot(s, name) {
   // reset base
@@ -8,26 +6,31 @@ export function applyShot(s, name) {
   s.items = [];
   s.foundClues = new Set();
   s.lockCount = 0;
+  s.chartDrawerOpen = false;
+  s.ventOpen = false;
+  s.fuseInserted = false;
   s.keypadPowered = false;
   s.keypadSolved = false;
   s.keypadDigits = [];
+  s.sonarPowered = false;
+  s.sonarSolved = false;
+  s.sonarProgress = 0;
+  s.valveCoverOpen = false;
+  s.valveHandleFitted = false;
+  s.pressureEqualised = false;
+  s.valveProgress = 0;
   s.dialSafeOpen = false;
   s.dialConfirmed = [];
   s.dialValue = 0;
-  s.ventOpen = false;
-  s.drawerOpen = false;
-  s.fuseInserted = false;
-  s.clockWound = false;
-  s.keyholeGlow = false;
+  s.winchWound = false;
+  s.hatchGlow = false;
   s.doorOpen = false;
-  s.timer = 247;
-  s.hintsUsed = 2;
-  s.message = null;
-  s.selectedItemId = null;
-  s.zoomType = null;
   s.journalOpen = false;
+  s.zoomType = null;
+  s.objectiveOverride = null;
+  s.timer = 0;
+  s.hintsUsed = 0;
 
-  // mark clues
   const mark = (ids) => ids.forEach(id => s.foundClues.add(id));
 
   if (name === 'title') {
@@ -35,60 +38,64 @@ export function applyShot(s, name) {
     return;
   }
   if (name === 'cover') {
-    // mid-game: 1 lock open, keypad lit, 4 tools
-    s.items = ['brassKey','screwdriver','note','magnifier'];
-    // fuse consumed to power keypad
-    s.drawerOpen = true;
+    // mid-game: 1 lock open, keypad lit, 5 tools
+    s.items = ['brassKey','wrench','diveNote','loupe','sonarStylus'];
+    s.chartDrawerOpen = true;
     s.ventOpen = true;
     s.fuseInserted = true;
     s.keypadPowered = true;
+    s.sonarPowered = true;
     s.lockCount = 1;
-    mark(['clock','poster','books','rug','drawer','vent','fuseBox','window']);
+    mark(['porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer','ventGrille','fuseBox','keypad','specimenJars','oxygenGauge']);
     s.objectiveOverride = 'Enter the keypad code';
+    s.timer = 249; // 04:09
     return;
   }
   if (name === 'keypad') {
     s.phase = 'zoom';
     s.zoomType = 'keypad';
-    s.items = ['brassKey','screwdriver','fuse','note','magnifier'];
-    s.drawerOpen = true;
+    s.items = ['brassKey','wrench','diveNote','loupe','sonarStylus','fuseCell','note' in s.items ? 'diveNote' : 'diveNote'];
+    s.items = ['brassKey','wrench','diveNote','loupe','sonarStylus'];
+    s.chartDrawerOpen = true;
     s.ventOpen = true;
     s.fuseInserted = true;
     s.keypadPowered = true;
+    s.sonarPowered = true;
+    s.keypadDigits = [4,2,0,7];
+    // not solved yet for zoom view? show partial
+    s.keypadDigits = [4,2];
     s.lockCount = 1;
-    s.keypadDigits = ['0','7'];
+    s.timer = 247;
+    mark(['porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer','ventGrille','fuseBox','keypad','specimenJars','oxygenGauge','bunk','diveHelmet']);
     s.journalOpen = true;
-    mark(['clock','poster','books','rug','drawer','vent','fuseBox','keypad','window','workbench']);
+    s.objectiveOverride = 'Enter the keypad code';
     return;
   }
   if (name === 'late') {
     s.phase = 'play';
-    s.items = ['brassKey','screwdriver','fuse','note','magnifier','gearCrank','vaultKey'];
-    // remove consumed? keep all for inventory fuller; but fuse inserted? keep fuse item? We'll remove fuse
-    s.items = ['brassKey','screwdriver','note','magnifier','gearCrank','vaultKey'];
-    s.drawerOpen = true;
+    s.items = ['brassKey','wrench','diveNote','loupe','sonarStylus','valveHandle','winchCrank','hatchKey'];
+    s.chartDrawerOpen = true;
     s.ventOpen = true;
     s.fuseInserted = true;
     s.keypadPowered = true;
     s.keypadSolved = true;
+    s.keypadDigits = [4,2,0,7];
+    s.sonarPowered = true;
+    s.sonarSolved = true;
+    s.sonarProgress = 3;
+    s.valveCoverOpen = true;
+    s.valveHandleFitted = true;
+    s.pressureEqualised = true;
+    s.valveProgress = 3;
     s.dialSafeOpen = true;
-    s.lockCount = 3;
-    s.clockWound = true;
-    s.keyholeGlow = true;
+    s.dialConfirmed = [12,34,56];
+    s.winchWound = true;
+    s.hatchGlow = true;
     s.doorOpen = true;
-    mark(['clock','poster','books','rug','drawer','vent','fuseBox','keypad','dialSafe','plant','window','workbench']);
-    s.objectiveOverride = 'Unlock the vault door';
-    return;
-  }
-  if (name === 'win') {
-    s.phase = 'win';
-    s.items = ['brassKey','screwdriver','note','magnifier','gearCrank','vaultKey'];
     s.lockCount = 3;
-    s.clockWound = true;
-    s.doorOpen = true;
-    mark(['clock','poster','books','rug','drawer','vent','fuseBox','keypad','dialSafe','plant','window','workbench']);
-    s.timer = 312;
-    s.hintsUsed = 2;
+    mark(['porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer','ventGrille','fuseBox','keypad','valvePanel','dialSafe','specimenJars','specimenCabinet','oxygenGauge','bunk','diveHelmet','pipeManifold','winch']);
+    s.objectiveOverride = 'Escape through the hatch';
+    s.timer = 587; // 09:47
     return;
   }
 }

@@ -1,13 +1,13 @@
-# The Clockmaker's Vault
+# The Bathysphere Hatch
 
 An original offline escape room game for the make.fun bounty
 [best-escape-room-game-20261221-1600](https://make.fun/c/best-escape-room-game-20261221-1600).
 
 ## Description
 
-You are trapped in the master clockmaker's vault-room at midnight. The great clock has
-stopped. Three locks guard the door. Every code is written somewhere in the room, in
-plain sight. Find the tools, read the clues, and escape before dawn.
+You are trapped in a bathysphere on the ocean floor. Three locks guard the hatch.
+Oxygen is falling. Every code is written somewhere in the cabin, in plain sight.
+Find the tools, read the clues, and escape before dawn.
 
 ## Deliverables
 
@@ -19,11 +19,11 @@ plain sight. Find the tools, read the clues, and escape before dawn.
 
 ## Requirements
 
-- A complete escape room game in one room in a single frame: 3 locks, 12 clue hotspots,
-  7 inventory tools, a keypad, and a dial safe.
+- A complete escape room game in one room in a single frame: 3 locks, 18 clue hotspots,
+  9 inventory tools, 6 mechanisms, a keypad, and a dial safe.
 - Original art, sounds, music, and names.
 - Runs offline in desktop Chrome with keyboard and mouse.
-- Marketed numbers asserted in code: 3 locks, 12 clues, 7 tools.
+- Marketed numbers asserted in code: 3 locks, 18 clues, 9 tools, 6 mechanisms.
 
 ## Play locally
 

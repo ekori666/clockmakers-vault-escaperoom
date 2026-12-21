@@ -21,8 +21,8 @@ export function drawDialZoom(ctx, s, t) {
   ctx.fillStyle='#2a2a33'; ctx.beginPath(); ctx.arc(dx,dy,r,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle='#d4a017'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(dx,dy,r,0,Math.PI*2); ctx.stroke();
   // ticks
-  for(let i=0;i<40;i++){
-    const a=(i/40)*Math.PI*2 - Math.PI/2;
+  for(let i=0;i<60;i++){
+    const a=(i/60)*Math.PI*2 - Math.PI/2;
     const len = i%5===0 ? 12 : 6;
     ctx.strokeStyle='rgba(212,160,23,0.6)'; ctx.lineWidth=1.5;
     ctx.beginPath();
@@ -34,7 +34,7 @@ export function drawDialZoom(ctx, s, t) {
       ctx.fillText(i, dx+Math.cos(a)*(r-22), dy+Math.sin(a)*(r-22)+3);
     }
   }
-  const ang = (s.dialValue||0)/40*Math.PI*2 - Math.PI/2;
+  const ang = (s.dialValue||0)/60*Math.PI*2 - Math.PI/2;
   ctx.save(); ctx.translate(dx,dy); ctx.rotate(ang+Math.PI/2);
   ctx.fillStyle='#d4a017'; ctx.fillRect(-5,-r+8,10,24);
   ctx.restore();
@@ -50,15 +50,15 @@ export function drawDialZoom(ctx, s, t) {
 
   // controls
   const btnY = py+400;
-  drawButton(ctx, px+30, btnY, 120, 44, 'LEFT', '#3a5a8a', ()=>{ s.dialValue = (s.dialValue+39)%40; dialClick(); });
-  drawButton(ctx, px+170, btnY, 120, 44, 'RIGHT', '#3a5a8a', ()=>{ s.dialValue = (s.dialValue+1)%40; dialClick(); });
+  drawButton(ctx, px+30, btnY, 120, 44, 'LEFT', '#3a5a8a', ()=>{ s.dialValue = (s.dialValue+59)%60; dialClick(); });
+  drawButton(ctx, px+170, btnY, 120, 44, 'RIGHT', '#3a5a8a', ()=>{ s.dialValue = (s.dialValue+1)%60; dialClick(); });
   drawButton(ctx, px+310, btnY, 120, 44, 'CONFIRM', '#5a3a1a', ()=>confirmDial(s));
   drawButton(ctx, px+30, py+ph-70, 140, 44, 'RESET', '#3a3a3a', ()=>{ s.dialConfirmed=[]; s.dialValue=0; });
   drawButton(ctx, px+pw-170, py+ph-70, 140, 44, 'CLOSE', '#3a3a3a', ()=>{ s.phase='play'; s.zoomType=null; });
 
   s.zoomClicks = [];
-  s.zoomClicks.push({ x:px+30, y:btnY, w:120, h:44, action:()=>{ s.dialValue=(s.dialValue+39)%40; dialClick(); } });
-  s.zoomClicks.push({ x:px+170, y:btnY, w:120, h:44, action:()=>{ s.dialValue=(s.dialValue+1)%40; dialClick(); } });
+  s.zoomClicks.push({ x:px+30, y:btnY, w:120, h:44, action:()=>{ s.dialValue=(s.dialValue+59)%60; dialClick(); } });
+  s.zoomClicks.push({ x:px+170, y:btnY, w:120, h:44, action:()=>{ s.dialValue=(s.dialValue+1)%60; dialClick(); } });
   s.zoomClicks.push({ x:px+310, y:btnY, w:120, h:44, action:()=>confirmDial(s) });
   s.zoomClicks.push({ x:px+30, y:py+ph-70, w:140, h:44, action:()=>{ s.dialConfirmed=[]; s.dialValue=0; } });
   s.zoomClicks.push({ x:px+pw-170, y:py+ph-70, w:140, h:44, action:()=>{ s.phase='play'; s.zoomType=null; } });
@@ -75,10 +75,10 @@ function confirmDial(s) {
       s.lockBursts.push({ x: 975, y: 435, t: 0, color: '#1aff6a' });
       clunk();
       // pickup items
-      if (!s.items.includes('vaultKey')) s.items.push('vaultKey');
-      if (!s.items.includes('gearCrank')) s.items.push('gearCrank');
-      s.flyItems.push({ id:'vaultKey', from:{x:975,y:435}, t:0 });
-      s.flyItems.push({ id:'gearCrank', from:{x:975,y:435}, t:0 });
+      if (!s.items.includes('hatchKey')) s.items.push('hatchKey');
+      if (!s.items.includes('winchCrank')) s.items.push('winchCrank');
+      s.flyItems.push({ id:'hatchKey', from:{x:975,y:435}, t:0 });
+      s.flyItems.push({ id:'winchCrank', from:{x:975,y:435}, t:0 });
     }
   } else {
     buzz();

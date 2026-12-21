@@ -1,6 +1,6 @@
 import { beep, buzz } from './audio.js';
 
-export const KEYPAD_CODE = '0715';
+export const KEYPAD_CODE = '4207';
 
 export function openKeypad(s) { s.keypadDigits = []; }
 

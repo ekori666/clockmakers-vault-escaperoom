@@ -1,121 +1,159 @@
-// Clockmaker's Vault — data and puzzle definitions.
-// Marketed numbers: 3 locks, 12 clue hotspots, 7 tools. Asserted below.
+// The Bathysphere Hatch — data and puzzle definitions.
+// Marketed numbers: 3 locks, 18 clue hotspots, 9 tools. Asserted below.
 
 export const LOCK_COUNT = 3;
-export const CLUE_COUNT = 12;
-export const TOOL_COUNT = 7;
+export const CLUE_COUNT = 18;
+export const TOOL_COUNT = 9;
+export const MECHANISM_COUNT = 6;
 
 // --- tools / inventory items ---
 export const ITEMS = [
   { id: 'brassKey', name: 'Brass key', color: '#d4a017' },
-  { id: 'screwdriver', name: 'Screwdriver', color: '#8a8a95' },
-  { id: 'fuse', name: 'Fuse', color: '#c97a2b' },
-  { id: 'note', name: 'Note', color: '#f2e6c9' },
-  { id: 'magnifier', name: 'Magnifier', color: '#7fd1e8' },
-  { id: 'gearCrank', name: 'Gear crank', color: '#b07a3a' },
-  { id: 'vaultKey', name: 'Vault key', color: '#e8d08a' },
+  { id: 'wrench', name: 'Wrench', color: '#8a8a95' },
+  { id: 'fuseCell', name: 'Fuse cell', color: '#c97a2b' },
+  { id: 'diveNote', name: 'Dive note', color: '#f2e6c9' },
+  { id: 'loupe', name: 'Loupe', color: '#7fd1e8' },
+  { id: 'valveHandle', name: 'Valve handle', color: '#e05a3a' },
+  { id: 'sonarStylus', name: 'Sonar stylus', color: '#3aa0c9' },
+  { id: 'winchCrank', name: 'Winch crank', color: '#b07a3a' },
+  { id: 'hatchKey', name: 'Hatch key', color: '#e8d08a' },
 ];
 
-// --- clues (12 hotspots) ---
+// --- clues (18 hotspots) ---
 export const CLUES = [
-  { id: 'clock', label: 'Wall clock stopped at 07:15' },
-  { id: 'poster', label: 'Blueprint poster: circled digits 0 and 7' },
-  { id: 'books', label: 'Coloured books spell dial order' },
-  { id: 'rug', label: 'Brass key found under the rug' },
-  { id: 'drawer', label: 'Drawer held screwdriver and note' },
-  { id: 'vent', label: 'Vent grille hid a fuse' },
-  { id: 'fuseBox', label: 'Fuse box powers the keypad' },
+  { id: 'porthole', label: 'Porthole shows the wreck silhouette' },
+  { id: 'depthGauge', label: 'Depth gauge reads 420 metres' },
+  { id: 'sonarChart', label: 'Sonar chart circles two digits' },
+  { id: 'signalFlags', label: 'Signal flags order the valves' },
+  { id: 'floorMat', label: 'Brass key under the floor mat' },
+  { id: 'chartDrawer', label: 'Drawer held tools and note' },
+  { id: 'ventGrille', label: 'Vent grille hid the fuse cell' },
+  { id: 'fuseBox', label: 'Fuse box powers keypad and sonar' },
   { id: 'keypad', label: 'Keypad accepts 4-digit code' },
-  { id: 'dialSafe', label: 'Dial safe needs 3 turns' },
-  { id: 'plant', label: 'Plant pot hid a hint coin' },
-  { id: 'window', label: 'Window shows the moonlit street' },
-  { id: 'workbench', label: 'Workbench gears fit the clock' },
+  { id: 'valvePanel', label: 'Valve panel equalises pressure' },
+  { id: 'dialSafe', label: 'Dial safe needs left-right turns' },
+  { id: 'specimenJars', label: 'Specimen jars give dial numbers' },
+  { id: 'specimenCabinet', label: 'Cabinet hid the valve handle' },
+  { id: 'oxygenGauge', label: 'Oxygen gauge counts down' },
+  { id: 'bunk', label: 'Bunk hides the dive note' },
+  { id: 'diveHelmet', label: 'Helmet hid the sonar stylus' },
+  { id: 'pipeManifold', label: 'Pipes hiss at equal pressure' },
+  { id: 'winch', label: 'Winch raises the hatch' },
 ];
 
-// --- hotspots (rects filled in room.js coords) ---
 export const HOTSPOT_IDS = [
-  'clock', 'poster', 'books', 'rug', 'drawer', 'vent',
-  'fuseBox', 'keypad', 'dialSafe', 'plant', 'window', 'workbench',
+  'porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer',
+  'ventGrille','fuseBox','keypad','valvePanel','dialSafe','specimenJars',
+  'specimenCabinet','oxygenGauge','bunk','diveHelmet','pipeManifold','winch',
 ];
 
 // --- hint tiers per objective key ---
 export const HINTS = {
   findKey: [
     'Something soft on the floor hides metal.',
-    'Lift the corner of the rug.',
-    'The brass key is under the rug.',
+    'Lift the corner of the floor mat.',
+    'The brass key is under the floor mat.',
   ],
   openDrawer: [
-    'A lock on the workbench wants a key.',
-    'Use the brass key on the workbench drawer.',
-    'Select the brass key, then click the drawer.',
+    'A lock on the chart drawer wants a key.',
+    'Use the brass key on the chart drawer.',
+    'Select the brass key, then click the chart drawer.',
   ],
   openVent: [
-    'A grille is fastened with screws.',
-    'The screwdriver opens the vent.',
-    'Select the screwdriver, then click the vent.',
+    'A grille is fastened with bolts.',
+    'The wrench opens the vent.',
+    'Select the wrench, then click the vent grille.',
   ],
-  powerKeypad: [
+  powerSystems: [
     'The fuse box is dark and empty.',
-    'Insert the fuse into the fuse box.',
-    'Select the fuse, then click the fuse box.',
+    'Insert the fuse cell into the fuse box.',
+    'Select the fuse cell, then click the fuse box.',
+  ],
+  sonarPing: [
+    'The sonar chart shows three echo rings.',
+    'Ping the rings in the order the chart marks.',
+    'Ping rings 1, 2, 3 in order; use the sonar stylus on the chart.',
   ],
   keypadCode: [
-    'Two clues in the room make four digits.',
-    'The poster shows circled digits; the clock shows minutes.',
-    'Enter 0715: poster digits 0,7 then clock minutes 15.',
+    'The depth gauge and sonar chart make four digits.',
+    'Depth gauge tens plus sonar-circled digits.',
+    'Enter 4207: depth tens 42 plus sonar digits 07.',
+  ],
+  valveSequence: [
+    'Signal flags set the valve order.',
+    'Turn red, then teal, then amber.',
+    'Click the red, teal, amber valves in that order.',
+  ],
+  pressure: [
+    'Equalise pressure before the dial safe.',
+    'Turn the valves in signal-flag order.',
+    'Red, teal, amber valves; wait for the gauge to go green.',
   ],
   dialSafe: [
-    'The books are coloured for a reason.',
-    'Read the book spines in order, then the blueprint arrows.',
+    'The specimen jars are coloured for a reason.',
+    'Read the jar labels, then the blueprint arrows.',
     'Turn to 12 (left), 34 (right), 56 (left), confirming each.',
   ],
-  windClock: [
+  winch: [
     'The safe gave you a crank and a key.',
-    'Wind the great clock with the gear crank.',
-    'Select the gear crank, then click the wall clock.',
+    'Wind the winch with the crank.',
+    'Select the winch crank, then click the winch.',
   ],
-  finalDoor: [
-    'The clock revealed a glowing keyhole.',
-    'Use the vault key on the door.',
-    'Select the vault key, then click the vault door.',
+  finalHatch: [
+    'The hatch keyhole glows.',
+    'Use the hatch key on the hatch.',
+    'Select the hatch key, then click the hatch.',
   ],
 };
 
-// --- objective text by state (filled by main) ---
+export const KEYPAD_CODE = '4207';
+export const SONAR_SEQUENCE = [0, 1, 2];
+export const VALVE_SEQUENCE_COLORS = ['red', 'teal', 'amber'];
+export const DIAL_SEQUENCE = [12, 34, 56];
+
 export function objectiveFor(s) {
   if (!s.items.includes('brassKey')) return 'Find the brass key';
-  if (!s.drawerOpen) return 'Open the workbench drawer';
-  if (!s.items.includes('screwdriver')) return 'Open the workbench drawer';
+  if (!s.chartDrawerOpen) return 'Open the chart drawer';
+  if (!s.items.includes('wrench')) return 'Open the chart drawer';
   if (!s.ventOpen) return 'Open the vent grille';
-  if (!s.items.includes('fuse') && !s.fuseInserted) return 'Open the vent grille';
-  if (!s.fuseInserted) return 'Power the keypad';
+  if (!s.items.includes('fuseCell') && !s.fuseInserted) return 'Open the vent grille';
+  if (!s.fuseInserted) return 'Power the systems';
+  if (!s.items.includes('sonarStylus')) return 'Find the sonar stylus';
+  if (!s.sonarSolved) return 'Ping the sonar chart';
   if (!s.keypadSolved) return 'Enter the keypad code';
+  if (!s.valveCoverOpen) return 'Open the valve cover';
+  if (!s.items.includes('valveHandle')) return 'Find the valve handle';
+  if (!s.pressureEqualised) return 'Equalise the pressure';
   if (!s.dialSafeOpen) return 'Open the dial safe';
-  if (!s.items.includes('vaultKey')) return 'Open the dial safe';
-  if (!s.clockWound) return 'Wind the great clock';
-  return 'Unlock the vault door';
+  if (!s.items.includes('hatchKey')) return 'Open the dial safe';
+  if (!s.winchWound) return 'Wind the winch';
+  return 'Unlock the hatch';
 }
 
 export function currentHintKey(s) {
   if (!s.items.includes('brassKey')) return 'findKey';
-  if (!s.drawerOpen) return 'openDrawer';
-  if (!s.items.includes('screwdriver')) return 'openDrawer';
+  if (!s.chartDrawerOpen) return 'openDrawer';
+  if (!s.items.includes('wrench')) return 'openDrawer';
   if (!s.ventOpen) return 'openVent';
-  if (!s.items.includes('fuse')) return 'openVent';
-  if (!s.fuseInserted) return 'powerKeypad';
+  if (!s.items.includes('fuseCell')) return 'openVent';
+  if (!s.fuseInserted) return 'powerSystems';
+  if (!s.items.includes('sonarStylus')) return 'powerSystems';
+  if (!s.sonarSolved) return 'sonarPing';
   if (!s.keypadSolved) return 'keypadCode';
+  if (!s.valveCoverOpen) return 'keypadCode';
+  if (!s.items.includes('valveHandle')) return 'valveSequence';
+  if (!s.pressureEqualised) return 'valveSequence';
   if (!s.dialSafeOpen) return 'dialSafe';
-  if (!s.items.includes('vaultKey')) return 'dialSafe';
-  if (!s.clockWound) return 'windClock';
-  return 'finalDoor';
+  if (!s.items.includes('hatchKey')) return 'dialSafe';
+  if (!s.winchWound) return 'winch';
+  return 'finalHatch';
 }
 
-// Runtime assertions: marketed numbers exactly equal real content.
 export function assertCounts() {
   if (ITEMS.length !== TOOL_COUNT) throw new Error(`ITEMS ${ITEMS.length} !== ${TOOL_COUNT}`);
   if (CLUES.length !== CLUE_COUNT) throw new Error(`CLUES ${CLUES.length} !== ${CLUE_COUNT}`);
   if (HOTSPOT_IDS.length !== CLUE_COUNT) throw new Error(`HOTSPOTS ${HOTSPOT_IDS.length} !== ${CLUE_COUNT}`);
   if (LOCK_COUNT !== 3) throw new Error('LOCK_COUNT must be 3');
+  if (MECHANISM_COUNT !== 6) throw new Error('MECHANISM_COUNT must be 6');
 }
 assertCounts();
