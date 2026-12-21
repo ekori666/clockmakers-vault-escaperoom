@@ -365,7 +365,7 @@ function drawTitle() {
   // buttons
   state.uiRects = [];
   const by = py+ph-90;
-  drawUIButton(px+60, by, 170, 48, 'Play', '#5a3a1a', () => { state.phase='play'; state.timer=0; });
+  drawUIButton(px+60, by, 170, 48, 'Play', '#5a3a1a', () => { audio.ensureAudio(); audio.startAmbient(); state.phase='play'; state.timer=0; });
   drawUIButton(px+295, by, 170, 48, 'How to play', '#3a3a4a', () => { state.helpOpen=true; });
   drawUIButton(px+530, by, 170, 48, 'Continue', '#3a5a3a', () => { if (loadProgress()) state.phase='play'; else flash('No saved game yet.'); });
   // help overlay
