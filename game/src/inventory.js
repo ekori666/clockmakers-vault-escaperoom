@@ -1,4 +1,4 @@
-import { ITEMS } from './data.js';
+import { ITEMS, TOOL_COUNT } from './data.js';
 
 export function hasItem(s, id) { return s.items.includes(id); }
 
