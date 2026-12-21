@@ -44,7 +44,7 @@ export function applyShot(s, name) {
     s.keypadPowered = true;
     s.lockCount = 1;
     mark(['clock','poster','books','rug','drawer','vent','fuseBox','window']);
-    s.objectiveOverride = 'Power the keypad';
+    s.objectiveOverride = 'Enter the keypad code';
     return;
   }
   if (name === 'keypad') {

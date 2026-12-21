@@ -216,7 +216,7 @@ canvas.addEventListener('click', e => {
     return;
   }
   // inventory click
-  if (y >= H-78) {
+  if (y >= H-96) {
     if (state.itemRects) {
       for (const ir of state.itemRects) {
         if (x>=ir.x && x<=ir.x+ir.w && y>=ir.y && y<=ir.y+ir.h) {
@@ -304,7 +304,7 @@ function loadProgress() {
 // --- rendering helpers ---
 function drawTitle() {
   // overlay
-  ctx.fillStyle = 'rgba(8,6,12,0.55)';
+  ctx.fillStyle = 'rgba(8,6,12,0.42)';
   ctx.fillRect(0,0,W,H);
   // panel
   const pw=760, ph=520;
@@ -473,7 +473,8 @@ function drawHUD() {
     // derivation hints
     if (state.foundClues.has('clock') && state.foundClues.has('poster')) {
       ctx.fillStyle='#ffd36a'; ctx.font='italic 12px system-ui';
-      ctx.fillText('Derivation: poster digits (0,7) + clock minutes (15) = 0715', jx+16, yy+10);
+      ctx.fillText('Derivation: poster digits (0,7)', jx+16, yy+10);
+      ctx.fillText('+ clock minutes (15) = 0715', jx+16, yy+26);
     }
     if (state.foundClues.has('books') && state.foundClues.has('poster')) {
       ctx.fillStyle='#ffd36a'; ctx.font='italic 12px system-ui';
@@ -504,7 +505,7 @@ function drawHUD() {
   for (const f of state.flyItems) {
     f.t += 0.03;
     const invX = 14 + state.items.indexOf(f.id)*(52+10) + 26;
-    const invY = H - 78 + 22 + 26;
+    const invY = H - 96 + 26 + 23;
     const x = f.from.x + (invX - f.from.x)*f.t;
     const y = f.from.y + (invY - f.from.y)*f.t;
     const scale = 1 - f.t*0.4;

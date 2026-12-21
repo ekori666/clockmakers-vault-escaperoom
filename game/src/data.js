@@ -88,7 +88,7 @@ export function objectiveFor(s) {
   if (!s.drawerOpen) return 'Open the workbench drawer';
   if (!s.items.includes('screwdriver')) return 'Open the workbench drawer';
   if (!s.ventOpen) return 'Open the vent grille';
-  if (!s.items.includes('fuse')) return 'Open the vent grille';
+  if (!s.items.includes('fuse') && !s.fuseInserted) return 'Open the vent grille';
   if (!s.fuseInserted) return 'Power the keypad';
   if (!s.keypadSolved) return 'Enter the keypad code';
   if (!s.dialSafeOpen) return 'Open the dial safe';

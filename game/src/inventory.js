@@ -60,7 +60,7 @@ export function drawIcon(ctx, id, x, y, size) {
 }
 
 export function drawInventory(ctx, s, canvasW, canvasH) {
-  const barH = 78;
+  const barH = 96;
   const y = canvasH - barH;
   // bar
   const grad = ctx.createLinearGradient(0,y,0,canvasH);
@@ -76,9 +76,9 @@ export function drawInventory(ctx, s, canvasW, canvasH) {
   ctx.textAlign = 'left';
   ctx.fillText('Inventory (click to select, then click a target)', 14, y+16);
 
-  const slotSize = 52;
+  const slotSize = 46;
   const startX = 14;
-  const slotY = y + 22;
+  const slotY = y + 26;
   s.itemRects = [];
   s.items.forEach((id, i) => {
     const x = startX + i*(slotSize+10);
