@@ -19,7 +19,7 @@ export function drawRoom(ctx, s, t) {
     ctx.beginPath(); ctx.arc(x,y,2.5,0,Math.PI*2); ctx.fill();
   }
 
-  const c1 = ctx.createRadialGradient(188,212,20,188,212,220);
+  const c1 = ctx.createRadialGradient(188,206,20,188,206,220);
   c1.addColorStop(0,'rgba(80,200,220,0.22)');
   c1.addColorStop(1,'rgba(80,200,220,0)');
   ctx.fillStyle=c1; ctx.fillRect(0,0,W,H);
@@ -38,29 +38,24 @@ export function drawRoom(ctx, s, t) {
     const x=(i/18)*W;
     ctx.beginPath(); ctx.moveTo(x,floorY); ctx.lineTo(x-60,H); ctx.stroke();
   }
-  ctx.strokeStyle='rgba(80,140,170,0.12)';
-  for (let y=floorY;y<H;y+=22){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
 
   drawBubbles(ctx,t);
 
   // left zone
   drawPorthole(ctx,s,t);
   drawDiveHelmet(ctx,s);
-  drawBunk(ctx,s);
   drawVent(ctx,s);
   drawChartDrawer(ctx,s);
+  drawBunk(ctx,s);
   drawFloorMat(ctx,s);
 
   // centre zone
   drawSonarChart(ctx,s);
   drawSignalFlags(ctx,s);
   drawControlPanel(ctx,s,t);
-  drawPipeManifold(ctx,s,t);
   drawSpecimenJars(ctx,s);
   drawValvePanel(ctx,s);
   drawFuseBox(ctx,s);
-  drawSpecimenCabinet(ctx,s);
-  drawWinch(ctx,s,t);
 
   // right zone
   drawHatch(ctx,s,t);
@@ -98,7 +93,7 @@ function roundRect(ctx,x,y,w,h,r){
 }
 
 function drawPorthole(ctx,s,t){
-  const cx=188, cy=212, r=112;
+  const cx=188, cy=206, r=112;
   const x=cx-r, y=cy-r, w=r*2, h=r*2;
   // brass ring
   ctx.fillStyle='#8a6a3a';
@@ -127,17 +122,17 @@ function drawPorthole(ctx,s,t){
     ctx.lineTo(cx+Math.cos(a)*180, cy+Math.sin(a)*180);
     ctx.stroke();
   }
-  // whale silhouette across upper porthole
+  // whale silhouette upper
   ctx.fillStyle='rgba(20,40,60,0.88)';
-  ctx.beginPath(); ctx.ellipse(cx,cy-10,100,34,0.05,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(cx-95,cy-18,26,18,-0.3,0,Math.PI*2); ctx.fill();
-  // fish shapes with tails
+  ctx.beginPath(); ctx.ellipse(cx,cy-30,100,40,0.05,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx-95,cy-38,26,18,-0.3,0,Math.PI*2); ctx.fill();
+  // fish school mid
   ctx.fillStyle='rgba(180,220,240,0.65)';
-  for(let i=0;i<8;i++){
-    const fx=x+30+(i*23)%170;
-    const fy=cy+10+Math.sin(t*0.001+i)*12;
-    ctx.beginPath(); ctx.ellipse(fx,fy,8,4,0.3,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(fx-8,fy); ctx.lineTo(fx-14,fy-4); ctx.lineTo(fx-14,fy+4); ctx.closePath(); ctx.fill();
+  for(let i=0;i<10;i++){
+    const fx=x+40+(i*23)%160;
+    const fy=cy+10+Math.sin(t*0.001+i)*14;
+    ctx.beginPath(); ctx.ellipse(fx,fy,9,4,0.3,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(fx-9,fy); ctx.lineTo(fx-15,fy-4); ctx.lineTo(fx-15,fy+4); ctx.closePath(); ctx.fill();
   }
   // jellyfish
   const jx=x+w*0.75, jy=y+h*0.22+Math.sin(t*0.002)*8;
@@ -147,11 +142,11 @@ function drawPorthole(ctx,s,t){
   for(let i=0;i<6;i++){
     ctx.beginPath(); ctx.moveTo(jx-12+i*5,jy); ctx.quadraticCurveTo(jx-12+i*5, jy+24, jx-10+i*5, jy+40); ctx.stroke();
   }
-  // green wavy kelp strands
-  ctx.strokeStyle='rgba(60,160,100,0.55)';
+  // green wavy kelp strands at bottom
+  ctx.strokeStyle='rgba(60,160,100,0.6)';
   ctx.lineWidth=2;
-  for(let i=0;i<6;i++){
-    const kx=x+18+i*34;
+  for(let i=0;i<7;i++){
+    const kx=x+18+i*30;
     ctx.beginPath();
     ctx.moveTo(kx, cy+70);
     for(let j=0;j<6;j++){
@@ -159,10 +154,10 @@ function drawPorthole(ctx,s,t){
     }
     ctx.stroke();
   }
-  // pink/orange coral branches
-  ctx.fillStyle='rgba(220,100,80,0.55)';
-  for(let i=0;i<5;i++){
-    const kx=x+24+i*42;
+  // pink coral branches at bottom
+  ctx.fillStyle='rgba(220,100,140,0.55)';
+  for(let i=0;i<6;i++){
+    const kx=x+24+i*36;
     ctx.beginPath(); ctx.moveTo(kx,cy+80); ctx.quadraticCurveTo(kx+10,cy+55,kx+6,cy+30); ctx.lineTo(kx-2,cy+30); ctx.quadraticCurveTo(kx-6,cy+55,kx,cy+80); ctx.fill();
   }
   // rising bubbles
@@ -183,10 +178,12 @@ function drawPorthole(ctx,s,t){
 }
 
 function drawDiveHelmet(ctx,s){
-  const x=300,y=100,w=64,h=64;
+  const x=292,y=86,w=80,h=80;
   // dome
   ctx.fillStyle='#b89050';
   ctx.beginPath(); ctx.arc(x+w/2,y+h/2-4,w/2-4,Math.PI,0); ctx.fill();
+  ctx.strokeStyle='#d4a017'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(x+w/2,y+h/2-4,w/2-4,Math.PI,0); ctx.stroke();
   ctx.fillStyle='#8a6a3a';
   ctx.fillRect(x+8,y+h/2-4,w-16,18);
   // face window
@@ -198,93 +195,98 @@ function drawDiveHelmet(ctx,s){
   ctx.strokeStyle='#c0c8d0'; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(x+w/2-12,y+h/2-2); ctx.lineTo(x+w/2+12,y+h/2-2); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(x+w/2,y+h/2-14); ctx.lineTo(x+w/2,y+h/2+10); ctx.stroke();
-  // side valves
+  // side valve
   ctx.fillStyle='#3aa0c9';
   ctx.beginPath(); ctx.arc(x+8,y+h/2+6,5,0,Math.PI*2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x+w-8,y+h/2+6,5,0,Math.PI*2); ctx.fill();
-  // hose
+  // hose curve
   ctx.strokeStyle='#3aa0c9'; ctx.lineWidth=3;
   ctx.beginPath(); ctx.moveTo(x+8,y+h/2+11); ctx.quadraticCurveTo(x-10,y+h/2+30,x+4,y+h/2+44); ctx.stroke();
   ctx.fillStyle='#9fd6e8'; ctx.font='9px system-ui'; ctx.textAlign='center';
   ctx.fillText('HELMET', x+w/2, y+h+12);
 }
 
-function drawBunk(ctx,s){
-  const x=16,y=440,w=180,h=70;
-  ctx.fillStyle='#2a3a44';
-  roundRect(ctx,x,y,w,h,8); ctx.fill();
-  ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
-  ctx.fillStyle='#4a5a64';
-  ctx.fillRect(x+8,y+8,w-16,18);
-  ctx.fillStyle='#2a4a5a';
-  ctx.fillRect(x+8,y+30,w-16,32);
-  ctx.fillStyle='#9fd6e8'; ctx.font='10px system-ui'; ctx.textAlign='left';
-  ctx.fillText('BUNK', x+8, y-6);
-}
-
 function drawVent(ctx,s){
-  const x=32,y=340,w=150,h=90;
+  const x=32,y=332,w=150,h=96;
   ctx.fillStyle='#1a1a22';
   ctx.fillRect(x,y,w,h);
   ctx.strokeStyle='#5a5a6a'; ctx.lineWidth=2; ctx.strokeRect(x,y,w,h);
   for(let i=0;i<6;i++){
     ctx.fillStyle='#3a3a44';
-    ctx.fillRect(x+8, y+8+i*12, w-16, 6);
+    ctx.fillRect(x+8, y+12+i*12, w-16, 6);
   }
   ctx.fillStyle='#9fd6e8'; ctx.font='10px system-ui'; ctx.textAlign='left';
-  ctx.fillText('VENT', x+8, y-6);
+  ctx.fillText('VENT', x+8, y+12);
 }
 
 function drawChartDrawer(ctx,s){
-  const x=200,y=340,w=150,h=90;
+  const x=200,y=332,w=150,h=96;
   ctx.fillStyle='#1e2a32';
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
   ctx.fillStyle='#d4a017';
   ctx.fillRect(x+w/2-12,y+h/2-4,24,8);
   ctx.fillStyle='#9fd6e8'; ctx.font='10px system-ui'; ctx.textAlign='left';
-  ctx.fillText('CHART DRAWER', x+8, y-6);
+  ctx.fillText('CHART DRAWER', x+8, y+12);
+}
+
+function drawBunk(ctx,s){
+  const x=16,y=436,w=352,h=82;
+  ctx.fillStyle='#2a3a44';
+  roundRect(ctx,x,y,w,h,8); ctx.fill();
+  ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
+  ctx.fillStyle='#9fd6e8'; ctx.font='10px system-ui'; ctx.textAlign='left';
+  ctx.fillText('BUNK', x+8, y+14);
+  // pillow
+  ctx.fillStyle='#6a7a84';
+  roundRect(ctx,x+12,y+24,w*0.32,h*0.35,6); ctx.fill();
+  // folded blanket
+  ctx.fillStyle='#2a4a5a';
+  roundRect(ctx,x+12+w*0.34,y+24,w*0.6,h*0.5,6); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,0.12)'; ctx.lineWidth=1;
+  for(let i=0;i<4;i++){
+    ctx.beginPath(); ctx.moveTo(x+12+w*0.34, y+30+i*8); ctx.lineTo(x+w-12, y+30+i*8); ctx.stroke();
+  }
 }
 
 function drawFloorMat(ctx,s){
-  const x=16,y=520,w=220,h=80;
+  const x=16,y=526,w=352,h=88;
   const g=ctx.createLinearGradient(x,y,x,y+h);
   g.addColorStop(0,'#3a2a1e'); g.addColorStop(1,'#1a1410');
   ctx.fillStyle=g; roundRect(ctx,x,y,w,h,10); ctx.fill();
   ctx.strokeStyle='rgba(180,140,80,0.4)'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,10); ctx.stroke();
+  ctx.fillStyle='#9fd6e8'; ctx.font='10px system-ui'; ctx.textAlign='left';
+  ctx.fillText('FLOOR MAT', x+8, y+14);
   ctx.strokeStyle='rgba(212,160,23,0.25)';
   ctx.lineWidth=1;
-  for(let i=0;i<5;i++){
-    ctx.beginPath(); ctx.moveTo(x+16, y+16+i*12); ctx.lineTo(x+w-16, y+16+i*12); ctx.stroke();
+  for(let i=0;i<6;i++){
+    ctx.beginPath(); ctx.moveTo(x+16, y+28+i*9); ctx.lineTo(x+w-16, y+28+i*9); ctx.stroke();
   }
-  ctx.fillStyle='#9fd6e8'; ctx.font='10px system-ui'; ctx.textAlign='left';
-  ctx.fillText('FLOOR MAT', x+8, y-6);
 }
 
 function drawSonarChart(ctx,s){
-  const x=384,y=70,w=400,h=150;
+  const x=384,y=70,w=400,h=148;
   const g=ctx.createLinearGradient(x,y,x+w,y+h);
   g.addColorStop(0,'#e8f0f4'); g.addColorStop(1,'#c9d8e0');
   ctx.fillStyle=g; roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
   ctx.fillStyle='#1a2a34'; ctx.font='bold 14px serif'; ctx.textAlign='center';
   ctx.fillText('SONAR CHART', x+w/2, y+20);
-  const cx=x+w/2, cy=y+h/2+10;
+  const cx=x+w/2, cy=y+h/2+8;
   ctx.strokeStyle='#3aa0c9'; ctx.lineWidth=2;
-  for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(cx,cy, 70-i*20,0,Math.PI*2); ctx.stroke(); }
+  for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(cx,cy, 68-i*20,0,Math.PI*2); ctx.stroke(); }
   ctx.fillStyle='#c03030'; ctx.font='bold 18px serif'; ctx.textAlign='center';
-  ctx.beginPath(); ctx.arc(x+60, y+65, 16,0,Math.PI*2); ctx.stroke();
-  ctx.fillText('0', x+60, y+71);
-  ctx.beginPath(); ctx.arc(x+w-60, y+95, 16,0,Math.PI*2); ctx.stroke();
-  ctx.fillText('7', x+w-60, y+101);
+  ctx.beginPath(); ctx.arc(x+60, y+68, 16,0,Math.PI*2); ctx.stroke();
+  ctx.fillText('0', x+60, y+74);
+  ctx.beginPath(); ctx.arc(x+w-60, y+92, 16,0,Math.PI*2); ctx.stroke();
+  ctx.fillText('7', x+w-60, y+98);
   ctx.fillStyle='#1a2a34'; ctx.font='11px serif';
-  ctx.fillText('1', cx, cy-56);
-  ctx.fillText('2', cx, cy-26);
-  ctx.fillText('3', cx, cy+4);
+  ctx.fillText('1', cx, cy-54);
+  ctx.fillText('2', cx, cy-24);
+  ctx.fillText('3', cx, cy+6);
 }
 
 function drawSignalFlags(ctx,s){
-  const x=384,y=225,w=400,h=60;
+  const x=384,y=226,w=400,h=54;
   ctx.fillStyle='#1e2a32';
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
@@ -295,46 +297,44 @@ function drawSignalFlags(ctx,s){
     const fx=x+120+i*75;
     ctx.fillStyle=flags[i];
     ctx.beginPath();
-    ctx.moveTo(fx,y+24);
-    ctx.lineTo(fx+50,y+24);
-    ctx.lineTo(fx+50,y+50);
+    ctx.moveTo(fx,y+22);
+    ctx.lineTo(fx+50,y+22);
+    ctx.lineTo(fx+50,y+46);
     ctx.closePath(); ctx.fill();
     ctx.strokeStyle='rgba(0,0,0,0.3)'; ctx.stroke();
     ctx.fillStyle='#8a6a3a';
-    ctx.fillRect(fx-6,y+20,6,34);
+    ctx.fillRect(fx-6,y+18,6,32);
   }
   ctx.fillStyle='#cfeaf2'; ctx.font='10px system-ui'; ctx.textAlign='right';
   ctx.fillText('Order: red, teal, amber', x+w-12, y+18);
 }
 
 function drawControlPanel(ctx,s,t){
-  const x=384,y=295,w=400,h=150;
+  const x=384,y=288,w=400,h=128;
   ctx.fillStyle='#1e2a32';
   roundRect(ctx,x,y,w,h,10); ctx.fill();
   ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,10); ctx.stroke();
   ctx.fillStyle='#9fd6e8'; ctx.font='bold 12px system-ui'; ctx.textAlign='left';
-  ctx.fillText('CONTROL PANEL', x+12, y+18);
-  drawGauge(ctx, s, x+16, y+30, 90, 'DEPTH', s.foundClues.has('depthGauge')?'420':'---', '#3aa0c9');
+  ctx.fillText('CONTROL PANEL', x+12, y+16);
+  drawGauge(ctx, s, x+16, y+8, 80, 'DEPTH', s.foundClues.has('depthGauge')?'420':'---', '#3aa0c9');
   // sonar mini
   ctx.fillStyle='#0a1a22';
-  ctx.fillRect(x+120,y+35,100,80);
-  ctx.strokeStyle='#3aa0c9'; ctx.lineWidth=2; ctx.strokeRect(x+120,y+35,100,80);
+  ctx.fillRect(x+120,y+24,100,80);
+  ctx.strokeStyle='#3aa0c9'; ctx.lineWidth=2; ctx.strokeRect(x+120,y+24,100,80);
   ctx.fillStyle='#7fd1e8'; ctx.font='10px monospace'; ctx.textAlign='center';
-  ctx.fillText('SONAR', x+170,y+52);
+  ctx.fillText('SONAR', x+170,y+40);
   ctx.strokeStyle='rgba(60,160,200,0.5)'; ctx.lineWidth=1.5;
-  for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+170,y+80, 30-i*8,0,Math.PI*2); ctx.stroke(); }
+  for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+170,y+68, 30-i*8,0,Math.PI*2); ctx.stroke(); }
   ctx.fillStyle='#e8f6fa'; ctx.font='bold 11px system-ui';
-  ctx.fillText(s.sonarSolved?'LOCKED':'PING', x+170, y+83);
-  drawOxygenGauge(ctx, x+280, y+30, 90, s, t);
-  // indicator lights below depth
+  ctx.fillText(s.sonarSolved?'LOCKED':'PING', x+170, y+71);
+  drawOxygenGauge(ctx, x+280, y+8, 80, s, t);
+  // indicator lights row, clear of text
   for(let i=0;i<4;i++){
     ctx.fillStyle='#2a3a44';
-    ctx.fillRect(x+24+i*20, y+128, 16, 12);
+    ctx.fillRect(x+24+i*20, y+h-14, 16, 12);
     ctx.fillStyle = s.fuseInserted ? '#7fff9a' : '#333';
-    ctx.beginPath(); ctx.arc(x+32+i*20, y+134, 3,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+32+i*20, y+h-8, 3,0,Math.PI*2); ctx.fill();
   }
-  ctx.fillStyle='#9fd6e8'; ctx.font='9px system-ui'; ctx.textAlign='left';
-  ctx.fillText('DEPTH', x+16+35, y+30+95); // already in gauge; no-op extra
 }
 
 function drawGauge(ctx,s,x,y,r,label,val,color){
@@ -375,32 +375,8 @@ function drawOxygenGauge(ctx,x,y,r,s,t){
   ctx.fillText('OXYGEN', x+r/2, y+r+8);
 }
 
-function drawPipeManifold(ctx,s,t){
-  const x=384,y=440,w=400,h=30;
-  ctx.fillStyle='#1e2a32';
-  roundRect(ctx,x,y,w,h,6); ctx.fill();
-  ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=1.5; roundRect(ctx,x,y,w,h,6); ctx.stroke();
-  ctx.fillStyle='#9fd6e8'; ctx.font='bold 10px system-ui'; ctx.textAlign='left';
-  ctx.fillText('PIPES', x+8, y+12);
-  const cols=['#e05a3a','#3aa0c9','#d4a017'];
-  for(let i=0;i<3;i++){
-    ctx.fillStyle=cols[i];
-    ctx.fillRect(x+60, y+4+i*8, w-80, 5);
-    ctx.fillStyle='rgba(255,255,255,0.25)';
-    ctx.fillRect(x+60, y+4+i*8, w-80, 2);
-  }
-  if (s.pressureEqualised) {
-    for(let i=0;i<6;i++){
-      const hx=x+80+i*50;
-      const hy=y+2 - (t*0.05+i*7)%10;
-      ctx.fillStyle='rgba(200,230,255,0.4)';
-      ctx.beginPath(); ctx.arc(hx,hy,3,0,Math.PI*2); ctx.fill();
-    }
-  }
-}
-
 function drawSpecimenJars(ctx,s){
-  const x=384,y=475,w=400,h=60;
+  const x=384,y=424,w=400,h=78;
   ctx.fillStyle='#1e2a32';
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
@@ -409,64 +385,86 @@ function drawSpecimenJars(ctx,s){
   const cols=['#e05a3a','#3aa0c9','#d4a017','#7fff9a'];
   const nums=['12','34','56','99'];
   for(let i=0;i<4;i++){
-    const jx=x+70+i*85, jy=y+32;
-    // jar glass
+    const jx=x+60+i*78, jy=y+46;
+    // jar glass body
     ctx.fillStyle='rgba(200,220,230,0.35)';
-    ctx.beginPath(); ctx.ellipse(jx,jy,18,22,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(jx,jy,20,24,0,0,Math.PI*2); ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,0.4)'; ctx.lineWidth=1.5;
-    ctx.beginPath(); ctx.ellipse(jx,jy,18,22,0,0,Math.PI*2); ctx.stroke();
-    // liquid colour
+    ctx.beginPath(); ctx.ellipse(jx,jy,20,24,0,0,Math.PI*2); ctx.stroke();
+    // coloured liquid
     ctx.fillStyle=cols[i];
     ctx.globalAlpha=0.5;
-    ctx.beginPath(); ctx.ellipse(jx,jy+6,14,12,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(jx,jy+6,16,14,0,0,Math.PI*2); ctx.fill();
     ctx.globalAlpha=1;
     // specimen silhouette
-    ctx.fillStyle='rgba(255,255,255,0.4)';
-    ctx.beginPath(); ctx.arc(jx,jy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.45)';
+    ctx.beginPath(); ctx.arc(jx,jy,7,0,Math.PI*2); ctx.fill();
     // lid
     ctx.fillStyle='#8a6a3a';
-    ctx.fillRect(jx-12,jy-24,24,6);
+    ctx.fillRect(jx-14,jy-26,28,6);
     // number label
-    ctx.fillStyle='#e8f6fa'; ctx.font='bold 12px monospace'; ctx.textAlign='center';
-    ctx.fillText(nums[i], jx, jy+4);
+    ctx.fillStyle='#e8f6fa'; ctx.font='bold 13px monospace'; ctx.textAlign='center';
+    ctx.fillText(nums[i], jx, jy+6);
   }
+  // specimen cabinet door integrated at right end
+  const cx=x+w-56, cy=y+18;
+  ctx.fillStyle='#1e2a32';
+  roundRect(ctx,cx,cy,50,48,6); ctx.fill();
+  ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,cx,cy,50,48,6); ctx.stroke();
+  ctx.fillStyle='#d4a017';
+  ctx.fillRect(cx+19,cy+20,12,6);
+  ctx.fillStyle='#9fd6e8'; ctx.font='9px system-ui'; ctx.textAlign='center';
+  ctx.fillText('CABINET', cx+25, y+h-6);
 }
 
 function drawValvePanel(ctx,s){
-  const x=384,y=540,w=256,h=70;
+  const x=384,y=510,w=262,h=104;
   ctx.fillStyle='#1e2a32';
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='#e05a3a'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
   ctx.fillStyle='#9fd6e8'; ctx.font='bold 11px system-ui'; ctx.textAlign='left';
   ctx.fillText('VALVE PANEL', x+8, y+14);
+  // pipes inside top edge
   const cols=['#e05a3a','#3aa0c9','#d4a017'];
-  const names=['RED','TEAL','AMBER'];
   for(let i=0;i<3;i++){
-    const vx=x+50+i*75, vy=y+40;
     ctx.fillStyle=cols[i];
-    ctx.beginPath(); ctx.arc(vx,vy,18,0,Math.PI*2); ctx.fill();
+    ctx.fillRect(x+8, y+18+i*4, w-16, 3);
+  }
+  ctx.fillStyle='#9fd6e8'; ctx.font='8px system-ui'; ctx.textAlign='right';
+  ctx.fillText('PIPES', x+w-8, y+30);
+  // wheels
+  for(let i=0;i<3;i++){
+    const vx=x+46+i*78, vy=y+58;
+    ctx.fillStyle=cols[i];
+    ctx.beginPath(); ctx.arc(vx,vy,20,0,Math.PI*2); ctx.fill();
     ctx.strokeStyle='rgba(0,0,0,0.4)'; ctx.lineWidth=2;
-    ctx.beginPath(); ctx.arc(vx,vy,18,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(vx,vy,20,0,Math.PI*2); ctx.stroke();
     ctx.strokeStyle='rgba(0,0,0,0.5)'; ctx.lineWidth=2;
     for(let k=0;k<4;k++){
       const a=k*Math.PI/2;
       ctx.beginPath();
       ctx.moveTo(vx,vy);
-      ctx.lineTo(vx+Math.cos(a)*16, vy+Math.sin(a)*16);
+      ctx.lineTo(vx+Math.cos(a)*18, vy+Math.sin(a)*18);
       ctx.stroke();
     }
     ctx.fillStyle='#f0f0f0';
     ctx.beginPath(); ctx.arc(vx,vy,5,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#9fd6e8'; ctx.font='8px system-ui'; ctx.textAlign='center';
-    ctx.fillText(names[i], vx, y+h-6);
+    const names=['RED','TEAL','AMBER'];
+    ctx.fillStyle='#9fd6e8'; ctx.font='9px system-ui'; ctx.textAlign='center';
+    ctx.fillText(names[i], vx, y+h-16);
   }
-  // pressure gauge on right of valve panel? inside panel bottom
-  ctx.fillStyle='#cfeaf2'; ctx.font='9px system-ui'; ctx.textAlign='center';
+  // status text own line
+  ctx.fillStyle='#cfeaf2'; ctx.font='bold 10px system-ui'; ctx.textAlign='center';
   ctx.fillText(s.pressureEqualised?'EQUALISED':'LOCKED', x+w/2, y+h-4);
+  // small pressure gauge
+  ctx.fillStyle='#0a1a22';
+  ctx.beginPath(); ctx.arc(x+w-28, y+30, 14,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#e05a3a'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.arc(x+w-28, y+30, 14,0,Math.PI*2); ctx.stroke();
 }
 
 function drawFuseBox(ctx,s){
-  const x=640,y=540,w=144,h=70;
+  const x=648,y=510,w=136,h=104;
   ctx.fillStyle='#1e2a32';
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='#5a5a6a'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
@@ -474,56 +472,25 @@ function drawFuseBox(ctx,s){
   ctx.fillText('FUSE BOX', x+8, y+14);
   ctx.fillStyle = s.fuseInserted ? '#7fff9a' : '#333';
   ctx.font='bold 10px system-ui'; ctx.textAlign='center';
-  ctx.fillText(s.fuseInserted?'POWERED':'EMPTY', x+w/2, y+28);
+  ctx.fillText(s.fuseInserted?'POWERED':'EMPTY', x+w/2, y+30);
   ctx.fillStyle='#c97a2b';
-  ctx.fillRect(x+w/2-12, y+34, 24, 26);
+  ctx.fillRect(x+w/2-14, y+38, 28, 28);
   ctx.fillStyle='rgba(255,255,255,0.3)';
-  ctx.fillRect(x+w/2-12, y+34, 24, 5);
-}
-
-function drawSpecimenCabinet(ctx,s){
-  const x=720,y=465,w=60,h=80;
-  ctx.fillStyle='#1e2a32';
-  roundRect(ctx,x,y,w,h,8); ctx.fill();
-  ctx.strokeStyle='#5a9ab0'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,8); ctx.stroke();
-  ctx.fillStyle='#d4a017';
-  ctx.fillRect(x+w/2-8, y+h/2-4, 16, 8);
-  ctx.fillStyle='#9fd6e8'; ctx.font='9px system-ui'; ctx.textAlign='center';
-  ctx.fillText('CABINET', x+w/2, y-6);
-}
-
-function drawWinch(ctx,s,t){
-  const x=384,y=510,w=160,h=30;
-  ctx.fillStyle='#1e2a32';
-  roundRect(ctx,x,y,w,h,6); ctx.fill();
-  ctx.strokeStyle='#b07a3a'; ctx.lineWidth=2; roundRect(ctx,x,y,w,h,6); ctx.stroke();
+  ctx.fillRect(x+w/2-14, y+38, 28, 6);
+  // winch drum icon + label at bottom
   ctx.fillStyle='#b07a3a';
-  ctx.beginPath(); ctx.arc(x+24, y+15, 12,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x+24, y+h-20, 12,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#5a4a30';
-  ctx.beginPath(); ctx.arc(x+24, y+15, 5,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#5a4a30'; ctx.lineWidth=2;
-  for(let i=0;i<4;i++){
-    const a=i*Math.PI/2 + (s.winchWound?t*0.002:0);
-    ctx.beginPath();
-    ctx.moveTo(x+24,y+15);
-    ctx.lineTo(x+24+Math.cos(a)*10, y+15+Math.sin(a)*10);
-    ctx.stroke();
-  }
-  // drum/cable
-  ctx.strokeStyle='rgba(180,160,120,0.6)'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(x+w,y+15); ctx.lineTo(800,260); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x+24, y+h-20, 5,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#9fd6e8'; ctx.font='9px system-ui'; ctx.textAlign='left';
-  ctx.fillText('WINCH', x+44, y+12);
-  if (s.hatchGlow) {
-    const g=ctx.createRadialGradient(x+24,y+15,4,x+24,y+15,40);
-    g.addColorStop(0,'rgba(255,220,120,0.8)');
-    g.addColorStop(1,'rgba(255,180,80,0)');
-    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x+24,y+15,40,0,Math.PI*2); ctx.fill();
-  }
+  ctx.fillText('WINCH', x+44, y+h-16);
+  // short cable to hatch edge (horizontal only)
+  ctx.strokeStyle='rgba(180,160,120,0.6)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(x+24, y+h-20); ctx.lineTo(800, y+h-20); ctx.stroke();
 }
 
 function drawHatch(ctx,s,t){
-  const x=800,y=80,w=464,h=540;
+  const x=800,y=70,w=464,h=544;
   // frame
   ctx.fillStyle='#1a1410';
   ctx.fillRect(x-20,y-10,w+40,h+20);
@@ -565,42 +532,54 @@ function drawHatch(ctx,s,t){
   ctx.fillText('PRESSURE', x+w/2, y+h-14);
   ctx.font='bold 11px system-ui';
   ctx.fillText('NO STEP', x+w/2, y+h/2+70);
-  // warning stripes top+bottom
-  ctx.fillStyle='rgba(224,90,58,0.65)';
-  for(let i=0;i<8;i++){
-    ctx.fillRect(x+20+i*16, y+12, 8, 8);
-    ctx.fillRect(x+20+i*16, y+h-20, 8, 8);
+  // warning stripes top+bottom (diagonal yellow/black bands)
+  for(let band=0;band<2;band++){
+    const by = band===0 ? y+12 : y+h-20;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x+12, by, w-24, 16); ctx.clip();
+    ctx.translate(x+12, by);
+    ctx.rotate(-Math.PI/6);
+    for(let i=-4;i<30;i++){
+      ctx.fillStyle = i%2===0 ? 'rgba(224,180,40,0.9)' : 'rgba(20,20,20,0.9)';
+      ctx.fillRect(i*18, -40, 12, 100);
+    }
+    ctx.restore();
   }
-  // large spoked wheel centred behind locks
+  // big spoked wheel centred behind locks
   const whx=x+w/2, why=y+h/2-30;
-  ctx.fillStyle='rgba(90,70,40,0.5)';
-  ctx.beginPath(); ctx.arc(whx,why,80,0,Math.PI*2); ctx.fill();
-  ctx.strokeStyle='#5a4a30'; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.arc(whx,why,80,0,Math.PI*2); ctx.stroke();
-  for(let i=0;i<8;i++){
-    const a=i*Math.PI/4;
+  ctx.fillStyle='rgba(180,140,80,0.55)';
+  ctx.beginPath(); ctx.arc(whx,why,148,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='#d4a017'; ctx.lineWidth=4;
+  ctx.beginPath(); ctx.arc(whx,why,148,0,Math.PI*2); ctx.stroke();
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6;
+    ctx.strokeStyle='#d4a017'; ctx.lineWidth=3;
     ctx.beginPath();
     ctx.moveTo(whx,why);
-    ctx.lineTo(whx+Math.cos(a)*76, why+Math.sin(a)*76);
+    ctx.lineTo(whx+Math.cos(a)*144, why+Math.sin(a)*144);
     ctx.stroke();
   }
   ctx.fillStyle='#3a2a1e';
-  ctx.beginPath(); ctx.arc(whx,why,16,0,Math.PI*2); ctx.fill();
-  // hatch porthole
+  ctx.beginPath(); ctx.arc(whx,why,24,0,Math.PI*2); ctx.fill();
+  // hatch porthole with fish
   ctx.fillStyle='#0a2a44';
   ctx.beginPath(); ctx.arc(x+60,y+120,34,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle='#9a8a6a'; ctx.lineWidth=3;
   ctx.beginPath(); ctx.arc(x+60,y+120,34,0,Math.PI*2); ctx.stroke();
   ctx.fillStyle='rgba(180,220,240,0.35)';
-  ctx.beginPath(); ctx.ellipse(x+60,y+120,14,6,0.3,0,Math.PI*2); ctx.fill();
+  for(let i=0;i<3;i++){
+    ctx.beginPath(); ctx.ellipse(x+50+i*8, y+120, 6,3,0.2,0,Math.PI*2); ctx.fill();
+  }
   // hinges right side
   ctx.fillStyle='#5a4a30';
   ctx.fillRect(x+w-2,y+80,14,40);
   ctx.fillRect(x+w-2,y+260,14,40);
   ctx.fillRect(x+w-2,y+420,14,40);
 
-  // lock 1: brass key lock
+  // lock 1: brass key lock on mounting plate
   const lx=x+80, ly=y+200;
+  ctx.fillStyle='#2a2a33';
+  roundRect(ctx,lx-30,ly-30,60,70,6); ctx.fill();
   ctx.fillStyle='#d4a017';
   ctx.beginPath(); ctx.arc(lx,ly,22,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#8a6a10';
@@ -609,8 +588,10 @@ function drawHatch(ctx,s,t){
   ctx.fillRect(lx-5,ly+24,10,18);
   if (s.lockCount>=1) { ctx.fillStyle='rgba(120,255,120,0.9)'; ctx.beginPath(); ctx.arc(lx,ly,13,0,Math.PI*2); ctx.fill(); }
 
-  // lock 2: keypad panel
+  // lock 2: keypad panel on mounting plate
   const kx=x+150, ky=y+180;
+  ctx.fillStyle='#2a2a33';
+  roundRect(ctx,kx-8,ky-8,146,186,10); ctx.fill();
   ctx.fillStyle='#1a1a22';
   roundRect(ctx,kx,ky,130,170,10); ctx.fill();
   ctx.strokeStyle='#5a5a6a'; ctx.lineWidth=2; roundRect(ctx,kx,ky,130,170,10); ctx.stroke();
@@ -633,8 +614,10 @@ function drawHatch(ctx,s,t){
   ctx.beginPath(); ctx.arc(kx+118,ky+14,5,0,Math.PI*2); ctx.fill();
   if (s.keypadSolved) { ctx.fillStyle='rgba(120,255,120,0.2)'; ctx.fillRect(kx,ky,130,170); }
 
-  // lock 3: dial safe
+  // lock 3: dial safe on mounting plate
   const dx=x+300, dy=y+360;
+  ctx.fillStyle='#2a2a33';
+  ctx.beginPath(); ctx.arc(dx,dy,82,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#2a2a33';
   ctx.beginPath(); ctx.arc(dx,dy,70,0,Math.PI*2); ctx.fill();
   ctx.strokeStyle='#d4a017'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(dx,dy,70,0,Math.PI*2); ctx.stroke();
@@ -655,7 +638,6 @@ function drawHatch(ctx,s,t){
   ctx.fillStyle='#1a1a22'; ctx.beginPath(); ctx.arc(dx,dy,16,0,Math.PI*2); ctx.fill();
   if (s.dialSafeOpen) { ctx.fillStyle='rgba(120,255,120,0.6)'; ctx.beginPath(); ctx.arc(dx,dy,22,0,Math.PI*2); ctx.fill(); }
 
-  // hatch keyhole glow
   if (s.hatchGlow) {
     const g=ctx.createRadialGradient(x+w/2, y+h-40, 4, x+w/2, y+h-40, 90);
     g.addColorStop(0,'rgba(255,220,120,0.95)');
@@ -663,7 +645,6 @@ function drawHatch(ctx,s,t){
     ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x+w/2, y+h-40, 90,0,Math.PI*2); ctx.fill();
   }
 
-  // door open spill + bubbles
   if (s.doorOpen) {
     const g=ctx.createLinearGradient(x,y,x+w,y);
     g.addColorStop(0,'rgba(120,220,255,0.9)');
