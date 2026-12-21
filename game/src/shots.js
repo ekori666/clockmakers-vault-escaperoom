@@ -48,7 +48,7 @@ export function applyShot(s, name) {
     s.lockCount = 1;
     mark(['porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer','ventGrille','fuseBox','keypad','specimenJars','oxygenGauge']);
     s.objectiveOverride = 'Enter the keypad code';
-    s.timer = 249; // 04:09
+    s.timer = 251; // 04:11
     return;
   }
   if (name === 'keypad') {
@@ -65,7 +65,7 @@ export function applyShot(s, name) {
     // not solved yet for zoom view? show partial
     s.keypadDigits = [4,2];
     s.lockCount = 1;
-    s.timer = 247;
+    s.timer = 302; // 05:02
     mark(['porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer','ventGrille','fuseBox','keypad','specimenJars','oxygenGauge','bunk','diveHelmet']);
     s.journalOpen = true;
     s.objectiveOverride = 'Enter the keypad code';
@@ -95,7 +95,7 @@ export function applyShot(s, name) {
     s.lockCount = 3;
     mark(['porthole','depthGauge','sonarChart','signalFlags','floorMat','chartDrawer','ventGrille','fuseBox','keypad','valvePanel','dialSafe','specimenJars','specimenCabinet','oxygenGauge','bunk','diveHelmet','pipeManifold','winch']);
     s.objectiveOverride = 'Escape through the hatch';
-    s.timer = 587; // 09:47
+    s.timer = 589; // 09:49
     return;
   }
 }

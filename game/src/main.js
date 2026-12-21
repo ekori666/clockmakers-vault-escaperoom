@@ -255,7 +255,7 @@ canvas.addEventListener('click', e => {
     state.paused = false; state.journalOpen = false; state.helpOpen = false;
     return;
   }
-  if (y >= H-104) {
+  if (y >= H-100) {
     if (state.itemRects) {
       for (const ir of state.itemRects) {
         if (x>=ir.x && x<=ir.x+ir.w && y>=ir.y && y<=ir.y+ir.h) {
@@ -362,15 +362,15 @@ function drawTitle() {
   ctx.fillText('A single cabin. Three locks. Eighteen clues. Nine tools. Six mechanisms.', px+pw/2, py+102);
 
   const pills = ['3 locks','18 clues','9 tools','6 mechanisms'];
-  let pxp = px+pw/2 - 210;
+  let pxp = px+pw/2 - 252;
   for (const p of pills) {
     ctx.fillStyle='rgba(80,180,220,0.22)';
-    roundRect(ctx,pxp,py+124,100,30,15); ctx.fill();
+    roundRect(ctx,pxp,py+124,120,30,15); ctx.fill();
     ctx.strokeStyle='rgba(80,180,220,0.7)'; ctx.lineWidth=1.5;
-    roundRect(ctx,pxp,py+124,100,30,15); ctx.stroke();
+    roundRect(ctx,pxp,py+124,120,30,15); ctx.stroke();
     ctx.fillStyle='#9fd6e8'; ctx.font='bold 13px system-ui';
-    ctx.fillText(p, pxp+50, py+144);
-    pxp += 112;
+    ctx.fillText(p, pxp+60, py+144);
+    pxp += 132;
   }
 
   ctx.fillStyle='#dceef4'; ctx.font='15px system-ui'; ctx.textAlign='left';
@@ -427,44 +427,35 @@ function drawTitle() {
 function drawHUD() {
   state.uiRects = state.uiRects || [];
   const obj = state.objectiveOverride || objectiveFor(state);
-  ctx.fillStyle='rgba(8,14,22,0.88)';
-  roundRect(ctx, 20, 16, W-40, 46, 10); ctx.fill();
-  ctx.strokeStyle='rgba(80,180,220,0.5)'; ctx.lineWidth=1.5;
-  roundRect(ctx, 20, 16, W-40, 46, 10); ctx.stroke();
-  ctx.fillStyle='#9fd6e8'; ctx.font='bold 12px system-ui'; ctx.textAlign='left';
-  ctx.fillText('OBJECTIVE', 36, 34);
-  ctx.fillStyle='#e8f6fa'; ctx.font='bold 18px system-ui';
-  ctx.fillText(obj, 130, 44);
+  // top bar background
+  ctx.fillStyle='rgba(8,14,22,0.96)';
+  ctx.fillRect(0,0,W,64);
+  ctx.strokeStyle='rgba(80,180,220,0.4)'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(0,64); ctx.lineTo(W,64); ctx.stroke();
 
-  // locks huge
-  ctx.fillStyle='rgba(8,14,22,0.88)';
-  roundRect(ctx, W-230, 70, 200, 70, 12); ctx.fill();
-  ctx.strokeStyle='rgba(80,220,160,0.4)'; ctx.lineWidth=1.5;
-  roundRect(ctx, W-230, 70, 200, 70, 12); ctx.stroke();
-  ctx.fillStyle='#9fd6e8'; ctx.font='bold 12px system-ui'; ctx.textAlign='left';
-  ctx.fillText('LOCKS', W-214, 92);
-  ctx.fillStyle='#7fff9a'; ctx.font='bold 34px system-ui';
-  ctx.fillText(`${state.lockCount}/${LOCK_COUNT}`, W-214, 128);
+  ctx.fillStyle='#9fd6e8'; ctx.font='bold 11px system-ui'; ctx.textAlign='left';
+  ctx.fillText('OBJECTIVE', 20, 22);
+  ctx.fillStyle='#e8f6fa'; ctx.font='bold 16px system-ui';
+  ctx.fillText(obj, 20, 46);
 
-  // timer
-  ctx.fillStyle='rgba(8,14,22,0.88)';
-  roundRect(ctx, 20, 70, 150, 50, 12); ctx.fill();
-  ctx.fillStyle='#9fd6e8'; ctx.font='bold 12px system-ui'; ctx.textAlign='left';
-  ctx.fillText('TIME', 36, 90);
-  ctx.fillStyle='#e8f6fa'; ctx.font='bold 22px monospace';
-  ctx.fillText(formatTime(state.timer), 36, 112);
-
-  // clues
-  ctx.fillStyle='rgba(8,14,22,0.88)';
-  roundRect(ctx, 180, 70, 150, 50, 12); ctx.fill();
-  ctx.fillStyle='#9fd6e8'; ctx.font='bold 12px system-ui';
-  ctx.fillText('CLUES', 196, 90);
-  ctx.fillStyle='#e8f6fa'; ctx.font='bold 22px monospace';
-  ctx.fillText(`${state.foundClues.size}/${CLUE_COUNT}`, 196, 112);
+  // chips
+  function chip(cx, label, value, color) {
+    ctx.fillStyle='rgba(12,24,34,0.9)';
+    roundRect(ctx,cx,14,118,36,8); ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=1.5;
+    roundRect(ctx,cx,14,118,36,8); ctx.stroke();
+    ctx.fillStyle='#9fd6e8'; ctx.font='bold 10px system-ui'; ctx.textAlign='left';
+    ctx.fillText(label, cx+10, 30);
+    ctx.fillStyle='#e8f6fa'; ctx.font='bold 18px monospace';
+    ctx.fillText(value, cx+10, 46);
+  }
+  chip(400, 'TIME', formatTime(state.timer), 'rgba(80,180,220,0.6)');
+  chip(526, 'CLUES', `${state.foundClues.size}/${CLUE_COUNT}`, 'rgba(80,180,220,0.6)');
+  chip(652, 'LOCKS', `${state.lockCount}/${LOCK_COUNT}`, 'rgba(120,255,160,0.6)');
 
   // buttons
-  let bx = W-470;
-  const by = 18;
+  let bx = 790;
+  const by = 16;
   drawSmallButton(bx, by, 70, 30, 'Hint (H)', () => {
     const key = currentHintKey(state);
     const lvl = state.hintLevels[key] || 0;
@@ -480,12 +471,12 @@ function drawHUD() {
   bx += 68;
   drawSmallButton(bx, by, 70, 30, 'Restart', () => { resetToTitle(); });
 
-  // journal
+  // journal panel (opaque)
   if (state.journalOpen) {
-    const jx = 20, jy = 130, jw = 360, jh = 560;
-    ctx.fillStyle='rgba(8,14,22,0.94)';
+    const jx = 20, jy = 70, jw = 400, jh = 560;
+    ctx.fillStyle='rgba(6,10,16,0.98)';
     roundRect(ctx,jx,jy,jw,jh,12); ctx.fill();
-    ctx.strokeStyle='rgba(80,180,220,0.5)'; ctx.lineWidth=1.5;
+    ctx.strokeStyle='rgba(80,180,220,0.6)'; ctx.lineWidth=1.5;
     roundRect(ctx,jx,jy,jw,jh,12); ctx.stroke();
     ctx.fillStyle='#9fd6e8'; ctx.font='bold 16px system-ui'; ctx.textAlign='left';
     ctx.fillText('Clue Journal', jx+16, jy+26);
@@ -495,11 +486,10 @@ function drawHUD() {
     for (const c of CLUES) {
       const found = state.foundClues.has(c.id);
       ctx.fillStyle = found ? '#7fff9a' : '#5a6a7a';
-      ctx.font='13px system-ui';
+      ctx.font='12px system-ui';
       ctx.fillText(found ? '✓ ' + c.label : '· ' + c.label, jx+16, yy);
-      yy += 20;
+      yy += 18;
     }
-    // derivations
     ctx.fillStyle='#7fd1e8'; ctx.font='italic 11px system-ui';
     let dy = yy + 8;
     if (state.foundClues.has('depthGauge') && state.foundClues.has('sonarChart')) {
@@ -532,7 +522,7 @@ function drawHUD() {
   for (const f of state.flyItems) {
     f.t += 0.03;
     const invX = 14 + state.items.indexOf(f.id)*(56+10) + 28;
-    const invY = H - 104 + 24 + 28;
+    const invY = H - 100 + 24 + 28;
     const x = f.from.x + (invX - f.from.x)*f.t;
     const y = f.from.y + (invY - f.from.y)*f.t;
     const scale = 1 - f.t*0.4;

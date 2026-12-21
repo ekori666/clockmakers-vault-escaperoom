@@ -64,7 +64,7 @@ export function drawIcon(ctx, id, cx, cy, size) {
 }
 
 export function drawInventory(ctx, state, W, H) {
-  const barH = 104;
+  const barH = 100;
   const y = H - barH;
   ctx.fillStyle = 'rgba(8,14,22,0.88)';
   ctx.fillRect(0, y, W, barH);
