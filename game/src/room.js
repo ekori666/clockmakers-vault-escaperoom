@@ -563,7 +563,7 @@ function drawKnightStatue(ctx, s) {
   ctx.fillStyle = '#8a6a3a';
   ctx.fillRect(x - 8, y + 148, 8, 6);
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('KNIGHT', x + 8, y + 14);
+  ctx.fillText('KNIGHT', x - 2, y - 4);
 }
 function drawStainedGlass(ctx, s, t) {
   const x = 430, y = 70, w = 240, h = 150;
@@ -669,8 +669,8 @@ function drawTapestry(ctx, s) {
   // circled runes
   ctx.fillStyle = '#ff8a3d';
   ctx.font = 'bold 32px serif'; ctx.textAlign = 'center';
-  ctx.fillText('4', x + 55, y + 42);
-  ctx.fillText('7', x + 145, y + 78);
+  ctx.fillText('4', x + 55, y + 52);
+  ctx.fillText('7', x + 145, y + 88);
   ctx.strokeStyle = '#ff8a3d';
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.arc(x + 55, y + 42, 16, 0, Math.PI * 2); ctx.stroke();
@@ -717,7 +717,7 @@ function drawBellRack(ctx, s, t) {
 }
 
 function drawMirrorArray(ctx, s, t) {
-  const x = 430, y = 430, w = 200, h = 120;
+  const x = 430, y = 430, w = 190, h = 120;
   ctx.fillStyle = 'rgba(16,20,30,0.9)';
   roundRect(ctx, x, y, w, h, 8);
   ctx.fill();
@@ -763,7 +763,7 @@ function drawMirrorArray(ctx, s, t) {
 }
 
 function drawSunSeal(ctx, s, t) {
-  const x = 635, y = 440, w = 110, h = 110;
+  const x = 625, y = 440, w = 110, h = 110;
   ctx.fillStyle = 'rgba(30,20,10,0.9)';
   ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, 46, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#d4a017';
@@ -778,7 +778,7 @@ function drawSunSeal(ctx, s, t) {
 }
 
 function drawBrazier(ctx, s, t) {
-  const x = 750, y = 440, w = 120, h = 120;
+  const x = 740, y = 440, w = 120, h = 120;
   ctx.fillStyle = 'rgba(20,16,30,0.9)';
   roundRect(ctx, x, y, w, h, 8);
   ctx.fill();
@@ -857,7 +857,7 @@ function drawBalanceScales(ctx, s, t) {
   }
   const total = (s.scaleGems & 1 ? 5 : 0) + (s.scaleGems & 2 ? 4 : 0) + (s.scaleGems & 4 ? 3 : 0);
   ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText(s.scalesSolved ? 'BALANCED' : `total ${total}/12`, x + w / 2, y + h - 8);
+  ctx.fillText(s.scalesSolved ? 'BALANCED' : `total ${total}/12`, x + w / 2, y + h - 14);
 }
 
 function drawLedger(ctx, s) {
@@ -882,8 +882,8 @@ function drawLedger(ctx, s) {
   ctx.fillText('rubies 5', x + 12, y + 48);
   ctx.fillText('emeralds 4', x + 88, y + 34);
   ctx.fillText('sapphires 3', x + 88, y + 48);
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('LEDGER', x + 8, y + 14);
+  ctx.fillStyle = '#1a2a34'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('LEDGER', x + 8, y + 16);
 }
 function drawPotionShelf(ctx, s) {
   const x = 430, y = 350, w = 170, h = 70;
@@ -1020,7 +1020,7 @@ function drawEmberGate(ctx, s, t) {
   // title clear of stripes
   ctx.fillStyle = 'rgba(212,160,23,0.95)';
   ctx.font = 'bold 24px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('EMBER GATE', x + w / 2, y + 40);
+  ctx.fillText('EMBER GATE', x + w / 2, y + 58);
   // glowing ember rune ring
   ctx.strokeStyle = 'rgba(255,120,40,0.7)';
   ctx.lineWidth = 3;
@@ -1080,7 +1080,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.fillRect(l1x - 4, l1y - 2, 8, 18);
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
   ctx.fillText('JEWEL LOCK', l1x, l1y + 38);
-  if (s.lockCount >= 1) { ctx.fillStyle = 'rgba(120,255,120,0.9)'; ctx.beginPath(); ctx.arc(l1x, l1y, 16, 0, Math.PI * 2); ctx.fill(); }
+  if (s.lockCount >= 1) { ctx.strokeStyle = 'rgba(120,255,120,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(l1x, l1y, 28, 0, Math.PI * 2); ctx.stroke(); }
 
   // lock 2: rune keypad (top-right)
   const kx = x + 190, ky = y + 80;
@@ -1133,7 +1133,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.fillStyle = '#1a1a22'; ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.fill();
   if (s.dialSafeOpen) { ctx.fillStyle = 'rgba(120,255,120,0.6)'; ctx.beginPath(); ctx.arc(dx, dy, 20, 0, Math.PI * 2); ctx.fill(); }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('DIAL VAULT', dx, dy + 74);
+  ctx.fillText('DIAL VAULT', dx, dy + 92);
 
   // lock 4: chain + crank wheel (bottom-right)
   const cx = x + w - 70, cy = y + h - 150;
@@ -1168,7 +1168,7 @@ function drawEmberGate(ctx, s, t) {
     ctx.stroke();
   }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('CRANK', cx, cy + 50);
+  ctx.fillText('CRANK', cx, cy + 8);
   if (s.gateChainsWound) {
     ctx.fillStyle = 'rgba(255,180,80,0.25)';
     ctx.fillRect(cx - 70, cy - 60, 140, 120);
