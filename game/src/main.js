@@ -380,9 +380,9 @@ function drawTitle() {
 
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffe8d0';
-  ctx.font = 'bold 46px serif';
+  ctx.font = 'bold 46px EmberDisplay, Georgia, serif';
   ctx.fillText('The Ember Dragon Vault', px + pw / 2, py + 74);
-  ctx.font = 'italic 16px serif';
+  ctx.font = 'italic 20px EmberDisplay, Georgia, serif';
   ctx.fillStyle = '#ff8a3d';
   ctx.fillText('A single vault. Four locks. Twenty-four clues. Twelve tools. Eight mechanisms.', px + pw / 2, py + 106);
 
@@ -394,12 +394,12 @@ function drawTitle() {
     ctx.strokeStyle = 'rgba(255,138,61,0.7)';
     ctx.lineWidth = 1.5;
     roundRect(ctx, pxp, py + 128, 124, 30, 15); ctx.stroke();
-    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 13px system-ui';
+    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 18px EmberSans, system-ui, sans-serif';
     ctx.fillText(p, pxp + 62, py + 148);
     pxp += 132;
   }
 
-  ctx.fillStyle = '#f0dcd0'; ctx.font = '15px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#f0dcd0'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   const lines = [
     'You are trapped in a dragon-guarded treasure vault.',
     'Four locks guard the ember gate. The dragon sleeps on the hoard.',
@@ -409,7 +409,7 @@ function drawTitle() {
   let ly = py + 184;
   for (const ln of lines) { ctx.fillText(ln, px + 40, ly); ly += 24; }
 
-  ctx.fillStyle = '#ff8a3d'; ctx.font = '13px system-ui';
+  ctx.fillStyle = '#ff8a3d'; ctx.font = '18px EmberSans, system-ui, sans-serif';
   const rules = [
     'Rules: click to examine. Select a tool in the inventory, then click a target.',
     'Wrong pairings only give a gentle hint. No lockouts. Hints always available (H).',
@@ -417,7 +417,7 @@ function drawTitle() {
   ly += 6;
   for (const r of rules) { ctx.fillText(r, px + 40, ly); ly += 20; }
 
-  ctx.fillStyle = '#7fd1e8'; ctx.font = 'italic 13px system-ui';
+  ctx.fillStyle = '#7fd1e8'; ctx.font = 'italic 18px EmberSans, system-ui, sans-serif';
   ctx.fillText('Fairness: Every code is written somewhere in this vault — no guessing, no lockouts, hints always available.', px + 40, ly + 6);
 
   state.uiRects = [];
@@ -431,9 +431,9 @@ function drawTitle() {
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = 'rgba(12,6,20,0.97)';
     roundRect(ctx, px + 40, py + 40, pw - 80, ph - 80, 12); ctx.fill();
-    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('How to play', px + pw / 2, py + 80);
-    ctx.font = '14px system-ui'; ctx.textAlign = 'left';
+    ctx.font = '19px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
     const help = [
       '• Click glowing hotspots to examine them. Examined clues are checked in the journal (J).',
       '• Pick up tools into the inventory bar at the bottom.',
@@ -458,9 +458,9 @@ function drawHUD() {
   ctx.strokeStyle = 'rgba(255,138,61,0.4)'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(0, 64); ctx.lineTo(W, 64); ctx.stroke();
 
-  ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('OBJECTIVE', 20, 22);
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 16px system-ui';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif';
   ctx.fillText(obj, 20, 46);
 
   function chip(cx, label, value, color) {
@@ -468,10 +468,10 @@ function drawHUD() {
     roundRect(ctx, cx, 14, 118, 36, 8); ctx.fill();
     ctx.strokeStyle = color; ctx.lineWidth = 1.5;
     roundRect(ctx, cx, 14, 118, 36, 8); ctx.stroke();
-    ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText(label, cx + 10, 30);
-    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 18px monospace';
-    ctx.fillText(value, cx + 10, 46);
+    ctx.fillStyle = '#ffe8d0'; ctx.font = "bold 26px EmberSans, system-ui, sans-serif";
+    ctx.fillText(value, cx + 10, 48);
   }
   chip(400, 'TIME', formatTime(state.timer), 'rgba(255,138,61,0.6)');
   chip(526, 'CLUES', `${state.foundClues.size}/${CLUE_COUNT}`, 'rgba(255,138,61,0.6)');
@@ -495,24 +495,24 @@ function drawHUD() {
   drawSmallButton(bx, by, 70, 30, 'Restart', () => { resetToTitle(); });
 
   if (state.journalOpen) {
-    const jx = 20, jy = 70, jw = 420, jh = 560;
+    const jx = 20, jy = 70, jw = 520, jh = 560;
     ctx.fillStyle = 'rgba(10,6,16,0.98)';
     roundRect(ctx, jx, jy, jw, jh, 12); ctx.fill();
     ctx.strokeStyle = 'rgba(255,138,61,0.6)'; ctx.lineWidth = 1.5;
     roundRect(ctx, jx, jy, jw, jh, 12); ctx.stroke();
-    ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'left';
+    ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('Clue Journal', jx + 16, jy + 26);
-    ctx.fillStyle = '#f0dcd0'; ctx.font = '12px system-ui';
+    ctx.fillStyle = '#f0dcd0'; ctx.font = '15px EmberSans, system-ui, sans-serif';
     ctx.fillText(`${state.foundClues.size}/${CLUE_COUNT} clues found`, jx + 16, jy + 46);
     let yy = jy + 70;
     for (const c of CLUES) {
       const found = state.foundClues.has(c.id);
       ctx.fillStyle = found ? '#7fff9a' : '#6a5a6a';
-      ctx.font = '12px system-ui';
+      ctx.font = '15px EmberSans, system-ui, sans-serif';
       ctx.fillText(found ? '✓ ' + c.label : '· ' + c.label, jx + 16, yy);
       yy += 18;
     }
-    ctx.fillStyle = '#7fd1e8'; ctx.font = 'italic 11px system-ui';
+    ctx.fillStyle = '#7fd1e8'; ctx.font = 'italic 20px EmberSans, system-ui, sans-serif';
     let dy = yy + 8;
     if (state.foundClues.has('hoardTally') && state.runesRevealed) {
       ctx.fillText('Rune code: tally 31 + runes 47 = 3147', jx + 16, dy); dy += 16;
@@ -540,7 +540,7 @@ function drawHUD() {
       roundRect(ctx, W / 2 - tw / 2, H - 110, tw, 34, 8); ctx.fill();
       ctx.strokeStyle = 'rgba(255,138,61,0.6)'; ctx.lineWidth = 1.5;
       roundRect(ctx, W / 2 - tw / 2, H - 110, tw, 34, 8); ctx.stroke();
-      ctx.fillStyle = '#ffe8d0'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffe8d0'; ctx.font = '19px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(m.text, W / 2, H - 88);
       ctx.globalAlpha = 1;
     }
@@ -548,7 +548,7 @@ function drawHUD() {
 
   for (const f of state.flyItems) {
     f.t += 0.03;
-    const invX = 14 + state.items.indexOf(f.id) * (56 + 10) + 28;
+    const invX = 14 + state.items.indexOf(f.id) * 100 + 30;
     const invY = H - 100 + 24 + 28;
     const x = f.from.x + (invX - f.from.x) * f.t;
     const y = f.from.y + (invY - f.from.y) * f.t;
@@ -583,7 +583,7 @@ function drawSmallButton(x, y, w, h, label, action) {
   roundRect(ctx, x, y, w, h, 6); ctx.fill();
   ctx.strokeStyle = 'rgba(255,138,61,0.5)'; ctx.lineWidth = 1.2;
   roundRect(ctx, x, y, w, h, 6); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = '11px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(label, x + w / 2, y + h / 2 + 4);
 }
 
@@ -593,7 +593,7 @@ function drawUIButton(x, y, w, h, label, color, action) {
   roundRect(ctx, x, y, w, h, 8); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1.5;
   roundRect(ctx, x, y, w, h, 8); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(label, x + w / 2, y + h / 2 + 6);
 }
 
@@ -613,7 +613,7 @@ function drawChestZoom(ctx, s) {
   const px = (W - 440) / 2, py = (H - 320) / 2;
   ctx.fillStyle = '#2a1a34'; roundRect(ctx, px, py, 440, 320, 16); ctx.fill();
   ctx.strokeStyle = '#a060ff'; ctx.lineWidth = 3; roundRect(ctx, px, py, 440, 320, 16); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Relic Chest', px + 220, py + 36);
   const items = ['crowbar', 'loreScroll', 'magnifier', 'bellMallet'];
   const names = ['Crowbar', 'Lore scroll', 'Magnifier', 'Bell mallet'];
@@ -621,7 +621,7 @@ function drawChestZoom(ctx, s) {
   for (let i = 0; i < items.length; i++) {
     const ix = px + 60 + i * 95;
     drawIcon(ctx, items[i], ix, py + 120, 40);
-    ctx.fillStyle = '#f0dcd0'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#f0dcd0'; ctx.font = '15px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(names[i], ix, py + 170);
     state.zoomClicks.push({ x: ix - 40, y: py + 80, w: 80, h: 80, action: () => { if (!s.items.includes(items[i])) addItem(s, items[i], hotspotCenter('relicChest')); flash('Picked up ' + names[i] + '.'); } });
   }
@@ -635,10 +635,10 @@ function drawVentZoom(ctx, s) {
   const px = (W - 360) / 2, py = (H - 260) / 2;
   ctx.fillStyle = '#1a1a22'; roundRect(ctx, px, py, 360, 260, 16); ctx.fill();
   ctx.strokeStyle = '#ff8a3d'; ctx.lineWidth = 3; roundRect(ctx, px, py, 360, 260, 16); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Floor Grate', px + 180, py + 36);
   drawIcon(ctx, 'emberCrystal', px + 180, py + 130, 50);
-  ctx.fillStyle = '#f0dcd0'; ctx.font = '14px system-ui';
+  ctx.fillStyle = '#f0dcd0'; ctx.font = '19px EmberSans, system-ui, sans-serif';
   ctx.fillText('An ember crystal sits inside.', px + 180, py + 190);
   state.zoomClicks = [];
   state.zoomClicks.push({ x: px + 130, y: py + 80, w: 100, h: 100, action: () => { if (!s.items.includes('emberCrystal')) addItem(s, 'emberCrystal', hotspotCenter('floorGrate')); flash('Picked up an ember crystal.'); } });
@@ -653,7 +653,7 @@ function drawMirrorZoom(ctx, s) {
   const px = (W - pw) / 2, py = (H - ph) / 2;
   ctx.fillStyle = '#1a1a2e'; roundRect(ctx, px, py, pw, ph, 16); ctx.fill();
   ctx.strokeStyle = '#7fd1e8'; ctx.lineWidth = 3; roundRect(ctx, px, py, pw, ph, 16); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 22px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Mirror Array', px + pw / 2, py + 36);
   // 3 mirrors
   const mx0 = px + 90;
@@ -669,9 +669,9 @@ function drawMirrorZoom(ctx, s) {
     ctx.strokeStyle = '#7fd1e8'; ctx.lineWidth = 2;
     ctx.strokeRect(-6, -60, 12, 120);
     ctx.restore();
-    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 14px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 19px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText('Mirror ' + (i + 1), mx, my + 90);
-    ctx.fillStyle = '#ff8a3d'; ctx.font = '12px monospace';
+    ctx.fillStyle = '#ff8a3d'; ctx.font = '17px monospace';
     ctx.fillText('angle ' + (s.mirrorAngles[i] * 45) + '°', mx, my + 110);
     const ang = s.mirrorAngles[i];
     state.zoomClicks.push({ x: mx - 30, y: my - 70, w: 60, h: 140, action: () => {
@@ -682,7 +682,7 @@ function drawMirrorZoom(ctx, s) {
   }
   // sun seal indicator
   ctx.fillStyle = s.mirrorSolved ? '#7fff9a' : '#555';
-  ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+  ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(s.mirrorSolved ? 'Sun seal revealed: 4  7' : 'Rotate mirrors to hit the sun seal', px + pw / 2, py + 360);
   drawButton(ctx, px + (pw - 140) / 2, py + ph - 70, 140, 40, 'CLOSE', '#3a3a3a', () => { state.phase = 'play'; state.zoomType = null; });
   state.zoomClicks.push({ x: px + (pw - 140) / 2, y: py + ph - 70, w: 140, h: 40, action: () => { state.phase = 'play'; state.zoomType = null; } });
@@ -706,7 +706,7 @@ function drawBellZoom(ctx, s) {
   const px = (W - pw) / 2, py = (H - ph) / 2;
   ctx.fillStyle = '#1a1a2e'; roundRect(ctx, px, py, pw, ph, 16); ctx.fill();
   ctx.strokeStyle = '#ff8a3d'; ctx.lineWidth = 3; roundRect(ctx, px, py, pw, ph, 16); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 22px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Bell Chime', px + pw / 2, py + 36);
   const colors = ['#e040fb', '#7fff9a', '#7fd1e8', '#ff8a3d'];
   const names = ['Ruby', 'Emerald', 'Sapphire', 'Amber'];
@@ -719,7 +719,7 @@ function drawBellZoom(ctx, s) {
     ctx.beginPath(); ctx.arc(bx, by, 34, Math.PI, 0); ctx.fill();
     ctx.strokeStyle = 'rgba(0,0,0,0.4)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(bx, by, 34, Math.PI, 0); ctx.stroke();
-    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 17px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(names[i], bx, by + 56);
     state.zoomClicks.push({ x: bx - 34, y: by - 34, w: 68, h: 68, action: () => {
       const expected = BELL_SEQUENCE[s.bellProgress];
@@ -742,7 +742,7 @@ function drawBellZoom(ctx, s) {
       }
     } });
   }
-  ctx.fillStyle = '#f0dcd0'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#f0dcd0'; ctx.font = '17px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Progress: ' + s.bellProgress + '/4', px + pw / 2, py + 260);
   ctx.fillText('Ring in banner order.', px + pw / 2, py + 280);
   drawButton(ctx, px + (pw - 140) / 2, py + ph - 70, 140, 40, 'CLOSE', '#3a3a3a', () => { state.phase = 'play'; state.zoomType = null; });
@@ -756,7 +756,7 @@ function drawScalesZoom(ctx, s) {
   const px = (W - pw) / 2, py = (H - ph) / 2;
   ctx.fillStyle = '#1a2e1a'; roundRect(ctx, px, py, pw, ph, 16); ctx.fill();
   ctx.strokeStyle = '#7fff9a'; ctx.lineWidth = 3; roundRect(ctx, px, py, pw, ph, 16); ctx.stroke();
-  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 22px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 22px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Balance Scales', px + pw / 2, py + 36);
   const gems = [5, 4, 3];
   const colors = ['#e040fb', '#7fd1e8', '#ff8a3d'];
@@ -770,7 +770,7 @@ function drawScalesZoom(ctx, s) {
     ctx.beginPath(); ctx.arc(gx, gy, 30, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#ffe8d0'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(gx, gy, 30, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 17px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
     ctx.fillText(names[i], gx, gy + 52);
     ctx.fillText(placed ? 'placed' : 'click to place', gx, gy + 70);
     state.zoomClicks.push({ x: gx - 30, y: gy - 30, w: 60, h: 60, action: () => {
@@ -787,7 +787,7 @@ function drawScalesZoom(ctx, s) {
     } });
   }
   const total = (s.scaleGems & 1 ? 5 : 0) + (s.scaleGems & 2 ? 4 : 0) + (s.scaleGems & 4 ? 3 : 0);
-  ctx.fillStyle = '#f0dcd0'; ctx.font = '14px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#f0dcd0'; ctx.font = '19px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('Current total: ' + total + ' / ' + SCALE_TOTAL, px + pw / 2, py + 300);
   drawButton(ctx, px + (pw - 140) / 2, py + ph - 70, 140, 40, 'CLOSE', '#3a3a3a', () => { state.phase = 'play'; state.zoomType = null; });
   state.zoomClicks.push({ x: px + (pw - 140) / 2, y: py + ph - 70, w: 140, h: 40, action: () => { state.phase = 'play'; state.zoomType = null; } });
@@ -797,7 +797,7 @@ function drawButton(ctx, x, y, w, h, label, color, action) {
   ctx.fillStyle = color;
   roundRect(ctx, x, y, w, h, 8); ctx.fill();
   ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.lineWidth = 1.5; roundRect(ctx, x, y, w, h, 8); ctx.stroke();
-  ctx.fillStyle = '#f2e6c9'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#f2e6c9'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(label, x + w / 2, y + h / 2 + 6);
 }
 
@@ -818,20 +818,20 @@ function drawWin() {
   ctx.fillStyle = g; roundRect(ctx, px, py, pw, ph, 20); ctx.fill();
   ctx.strokeStyle = 'rgba(255,120,160,0.6)'; ctx.lineWidth = 3; roundRect(ctx, px, py, pw, ph, 20); ctx.stroke();
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#ff7aa0'; ctx.font = 'bold 44px serif';
+  ctx.fillStyle = '#ff7aa0'; ctx.font = 'bold 44px EmberDisplay, Georgia, serif';
   ctx.fillText('You Escaped!', px + pw / 2, py + 70);
-  ctx.fillStyle = '#f0dcd0'; ctx.font = '16px system-ui';
+  ctx.fillStyle = '#f0dcd0'; ctx.font = '20px EmberSans, system-ui, sans-serif';
   ctx.fillText('You stole the Heart Ruby and fled the ember gate.', px + pw / 2, py + 100);
   const score = Math.max(0, 1000 - state.timer * 2 - state.hintsUsed * 50 + state.lockCount * 100);
   const stars = state.hintsUsed <= 1 && state.timer < 300 ? 3 : state.hintsUsed <= 3 ? 2 : 1;
-  ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 20px system-ui';
+  ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif';
   ctx.fillText('★'.repeat(stars) + '☆'.repeat(3 - stars), px + pw / 2, py + 140);
-  ctx.fillStyle = '#ffe8d0'; ctx.font = '16px system-ui';
+  ctx.fillStyle = '#ffe8d0'; ctx.font = '20px EmberSans, system-ui, sans-serif';
   ctx.fillText(`Time: ${formatTime(state.timer)}`, px + pw / 2, py + 180);
   ctx.fillText(`Hints used: ${state.hintsUsed}`, px + pw / 2, py + 206);
   ctx.fillText(`Locks opened: ${state.lockCount}/${LOCK_COUNT}`, px + pw / 2, py + 232);
   ctx.fillText(`Clues found: ${state.foundClues.size}/${CLUE_COUNT}`, px + pw / 2, py + 258);
-  ctx.fillStyle = '#7fff9a'; ctx.font = 'bold 24px system-ui';
+  ctx.fillStyle = '#7fff9a'; ctx.font = 'bold 24px EmberSans, system-ui, sans-serif';
   ctx.fillText(`Score: ${score}`, px + pw / 2, py + 296);
   state.uiRects = [];
   drawUIButton(px + pw / 2 - 80, py + ph - 90, 160, 48, 'Play again', '#5a2a1a', () => { resetToTitle(); });
@@ -867,7 +867,7 @@ function render() {
     drawHUD();
     if (state.paused) {
       ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 36px system-ui'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffe8d0'; ctx.font = 'bold 36px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('Paused', W / 2, H / 2);
     }
     if (state.phase === 'zoom') drawZoom();

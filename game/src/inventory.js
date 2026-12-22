@@ -52,7 +52,7 @@ export function drawIcon(ctx, id, cx, cy, size) {
     ctx.beginPath(); ctx.arc(0, s*0.15, s*0.2, 0, Math.PI*2); ctx.fill();
   } else if (id === 'gemPouch') {
     ctx.beginPath(); ctx.arc(0,0,s*0.3,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(8,s*0.35)}px system-ui`; ctx.textAlign='center'; ctx.fillText('G',0,s*0.12);
+    ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(8,s*0.35)}px EmberSans, system-ui, sans-serif`; ctx.textAlign='center'; ctx.fillText('G',0,s*0.12);
   } else if (id === 'potionFlask') {
     ctx.beginPath(); ctx.moveTo(-s*0.2,-s*0.35); ctx.lineTo(s*0.2,-s*0.35); ctx.lineTo(s*0.25,s*0.35); ctx.lineTo(-s*0.25,s*0.35); ctx.closePath(); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.globalAlpha=0.4; ctx.fillRect(-s*0.15,-s*0.2,s*0.3,s*0.3); ctx.globalAlpha=1;
@@ -82,13 +82,13 @@ export function drawInventory(ctx, state, W, H) {
   ctx.fillRect(0, y, W, barH);
   ctx.strokeStyle = 'rgba(80,160,200,0.3)'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '12px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '17px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('Inventory (click to select, then click a target)', 14, y + 16);
 
-  const slotSize = 56;
+  const slotSize = 60;
   const startX = 14;
   const slotY = y + 24;
-  const step = slotSize + 10;
+  const step = 100;
   state.itemRects = [];
   let i = 0;
   for (const id of state.items) {
@@ -100,8 +100,8 @@ export function drawInventory(ctx, state, W, H) {
     ctx.lineWidth = sel ? 2.5 : 1.2;
     roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.stroke();
     drawIcon(ctx, id, x + slotSize/2, slotY + slotSize/2 - 4, 26);
-    ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(itemDef(id).name, x + slotSize/2, slotY + slotSize + 12);
+    ctx.fillStyle = '#cfeaf2'; ctx.font = '15px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(itemDef(id).name, x + slotSize/2, slotY + slotSize + 14);
     state.itemRects.push({ id, x, y: slotY, w: slotSize, h: slotSize });
     i++;
   }

@@ -39,7 +39,7 @@ export function drawKeypadZoom(ctx, s, t) {
   ctx.fillStyle=g;
   roundRect(ctx,px,py,pw,ph,16); ctx.fill();
   ctx.strokeStyle='#7a7a8a'; ctx.lineWidth=3; roundRect(ctx,px,py,pw,ph,16); ctx.stroke();
-  ctx.fillStyle='#e8d9b8'; ctx.font='bold 22px system-ui'; ctx.textAlign='center';
+  ctx.fillStyle='#e8d9b8'; ctx.font='bold 22px EmberSans, system-ui, sans-serif'; ctx.textAlign='center';
   ctx.fillText('Keypad Panel', px+pw/2, py+36);
   // screen
   const sx=px+40, sy=py+70, sw=pw-80, sh=60;
@@ -93,7 +93,7 @@ function drawButton(ctx,x,y,w,h,label,color){
   ctx.fillStyle=color;
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=1.5; roundRect(ctx,x,y,w,h,8); ctx.stroke();
-  ctx.fillStyle='#f2e6c9'; ctx.font='bold 16px system-ui'; ctx.textAlign='center';
+  ctx.fillStyle='#f2e6c9'; ctx.font='bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign='center';
   ctx.fillText(label, x+w/2, y+h/2+6);
 }
 

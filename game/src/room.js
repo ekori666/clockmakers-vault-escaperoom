@@ -305,11 +305,11 @@ function drawHoardTally(ctx, s) {
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
   ctx.fillStyle = '#1a1a1e';
-  ctx.font = 'bold 11px system-ui'; ctx.textAlign = 'center';
+  ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('HOARD TALLY', x + w / 2, y + 20);
   ctx.font = 'bold 30px monospace';
   ctx.fillText('31', x + w / 2, y + 56);
-  ctx.font = '9px system-ui';
+  ctx.font = '20px EmberSans, system-ui, sans-serif';
   ctx.fillText('gold marks', x + w / 2, y + 70);
 }
 
@@ -322,7 +322,7 @@ function drawTreasurePiles(ctx, s, t) {
   ctx.lineWidth = 1.5;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('TREASURE PILES', x + 8, y + 14);
   // coin mounds
   for (let m = 0; m < 3; m++) {
@@ -399,7 +399,7 @@ function drawRelicChest(ctx, s, t) {
     ctx.fillStyle = '#7fd1e8';
     ctx.beginPath(); ctx.arc(x + w - 22, y + h - 4, 3, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('RELIC CHEST', x + 8, y + 14);
 }
 
@@ -414,7 +414,7 @@ function drawFloorGrate(ctx, s) {
     ctx.fillStyle = '#3a3a44';
     ctx.fillRect(x + 8, y + 8 + i * 9, w - 16, 5);
   }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('GRATE', x + 6, y + 14);
   if (s.emberGrateOpen) {
     ctx.fillStyle = 'rgba(255,120,40,0.25)';
@@ -465,7 +465,7 @@ function drawHoardRug(ctx, s) {
     ctx.closePath();
     ctx.fill();
   }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('HOARD RUG', x + 8, y + 14);
 }
 
@@ -481,7 +481,7 @@ function drawBonePile(ctx, s) {
     ctx.beginPath(); ctx.arc(11, 0, 4, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('BONE PILE', x + 8, y - 4);
 }
 
@@ -551,7 +551,7 @@ function drawKnightStatue(ctx, s) {
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.fillStyle = '#d4a017';
-  ctx.font = 'bold 9px serif'; ctx.textAlign = 'center';
+  ctx.font = 'bold 20px EmberDisplay, Georgia, serif'; ctx.textAlign = 'center';
   ctx.fillText('GEM', x + w + 4, y + 100);
   // sword
   ctx.strokeStyle = '#c0c8d0';
@@ -562,7 +562,7 @@ function drawKnightStatue(ctx, s) {
   ctx.stroke();
   ctx.fillStyle = '#8a6a3a';
   ctx.fillRect(x - 8, y + 148, 8, 6);
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('KNIGHT', x - 2, y - 4);
 }
 function drawStainedGlass(ctx, s, t) {
@@ -613,15 +613,15 @@ function drawStainedGlass(ctx, s, t) {
   ctx.beginPath(); ctx.arc(x + w / 2 + 6, y + h / 2 - 4, 14, 0, Math.PI * 2); ctx.fill();
   // mirror angle glyphs
   ctx.fillStyle = '#fff';
-  ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
+  ctx.font = 'bold 17px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('MIRROR ANGLES', x + w / 2, y + h - 10);
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('STAINED GLASS', x + 8, y + 14);
 }
 
 function drawWarBanners(ctx, s) {
   const x = 690, y = 70, w = 160, h = 160;
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('WAR BANNERS', x + 8, y + 14);
   const colors = ['#e040fb', '#7fff9a', '#7fd1e8', '#ff8a3d'];
   const names = ['RUBY', 'EMERALD', 'SAPPHIRE', 'AMBER'];
@@ -641,8 +641,10 @@ function drawWarBanners(ctx, s) {
     ctx.fillStyle = '#8a6a3a';
     ctx.fillRect(bx - 3, by - 4, 4, 58);
   }
-  ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('Order: ruby, emerald, sapphire, amber', x + w / 2, y + h - 10);
+  ctx.fillStyle = '#cfeaf2'; ctx.font = '15px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Order:', x + w / 2, y + h - 30);
+  ctx.fillText('ruby, emerald,', x + w / 2, y + h - 28);
+  ctx.fillText('sapphire, amber', x + w / 2, y + h - 10);
 }
 
 function drawTapestry(ctx, s) {
@@ -668,14 +670,14 @@ function drawTapestry(ctx, s) {
   ctx.fill();
   // circled runes
   ctx.fillStyle = '#ff8a3d';
-  ctx.font = 'bold 32px serif'; ctx.textAlign = 'center';
+  ctx.font = 'bold 32px EmberDisplay, Georgia, serif'; ctx.textAlign = 'center';
   ctx.fillText('4', x + 55, y + 52);
   ctx.fillText('7', x + 145, y + 88);
   ctx.strokeStyle = '#ff8a3d';
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.arc(x + 55, y + 42, 16, 0, Math.PI * 2); ctx.stroke();
   ctx.beginPath(); ctx.arc(x + 145, y + 78, 16, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('TAPESTRY', x + 8, y + 14);
 }
 
@@ -688,7 +690,7 @@ function drawBellRack(ctx, s, t) {
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('BELL RACK', x + 8, y + 14);
   const colors = ['#e040fb', '#7fff9a', '#7fd1e8', '#ff8a3d'];
   for (let i = 0; i < 4; i++) {
@@ -725,7 +727,7 @@ function drawMirrorArray(ctx, s, t) {
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('MIRROR ARRAY', x + 8, y + 14);
   // 3 framed mirrors
   for (let i = 0; i < 3; i++) {
@@ -770,15 +772,15 @@ function drawSunSeal(ctx, s, t) {
   ctx.lineWidth = 4;
   ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, 46, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = s.runesRevealed ? '#ff8a3d' : 'rgba(255,138,61,0.25)';
-  ctx.font = 'bold 24px serif'; ctx.textAlign = 'center';
+  ctx.font = 'bold 24px EmberDisplay, Georgia, serif'; ctx.textAlign = 'center';
   ctx.fillText('4', x + w / 2 - 14, y + h / 2 + 8);
   ctx.fillText('7', x + w / 2 + 14, y + h / 2 + 8);
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('SUN SEAL', x + 8, y + 14);
 }
 
 function drawBrazier(ctx, s, t) {
-  const x = 740, y = 440, w = 120, h = 120;
+  const x = 740, y = 430, w = 120, h = 120;
   ctx.fillStyle = 'rgba(20,16,30,0.9)';
   roundRect(ctx, x, y, w, h, 8);
   ctx.fill();
@@ -786,7 +788,7 @@ function drawBrazier(ctx, s, t) {
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('BRAZIER', x + 8, y + 14);
   // socket
   ctx.fillStyle = '#2a2a33';
@@ -829,7 +831,7 @@ function drawBalanceScales(ctx, s, t) {
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('BALANCE SCALES', x + 8, y + 14);
   // base
   ctx.fillStyle = '#8a6a3a';
@@ -856,12 +858,12 @@ function drawBalanceScales(ctx, s, t) {
     }
   }
   const total = (s.scaleGems & 1 ? 5 : 0) + (s.scaleGems & 2 ? 4 : 0) + (s.scaleGems & 4 ? 3 : 0);
-  ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#cfeaf2'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText(s.scalesSolved ? 'BALANCED' : `total ${total}/12`, x + w / 2, y + h - 14);
 }
 
 function drawLedger(ctx, s) {
-  const x = 640, y = 560, w = 160, h = 65;
+  const x = 640, y = 560, w = 200, h = 65;
   // book cover
   ctx.fillStyle = '#6a4a2a';
   roundRect(ctx, x, y, w, h, 8);
@@ -877,12 +879,11 @@ function drawLedger(ctx, s) {
   // spine
   ctx.fillStyle = '#8a6a3a';
   ctx.fillRect(x + w / 2 - 2, y + 6, 4, h - 12);
-  ctx.font = '9px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('Gem total: 12', x + 12, y + 34);
-  ctx.fillText('rubies 5', x + 12, y + 48);
-  ctx.fillText('emeralds 4', x + 88, y + 34);
-  ctx.fillText('sapphires 3', x + 88, y + 48);
-  ctx.fillStyle = '#1a2a34'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'left';
+  ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Gem total: 12', x + 12, y + 24);
+  ctx.fillText('rubies 5   emeralds 4', x + 12, y + 40);
+  ctx.fillText('sapphires 3', x + 12, y + 56);
+  ctx.fillStyle = '#1a2a34'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('LEDGER', x + 8, y + 16);
 }
 function drawPotionShelf(ctx, s) {
@@ -894,7 +895,7 @@ function drawPotionShelf(ctx, s) {
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('POTION SHELF', x + 8, y + 14);
   const cols = ['#e040fb', '#7fd1e8', '#ff8a3d'];
   const nums = ['12', '34', '56'];
@@ -910,7 +911,7 @@ function drawPotionShelf(ctx, s) {
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px monospace'; ctx.textAlign = 'center';
+    ctx.font = 'bold 20px monospace'; ctx.textAlign = 'center';
     ctx.fillText(nums[i], fx, fy + 4);
   }
 }
@@ -948,7 +949,7 @@ function drawCrystalCluster(ctx, s, t) {
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('CRYSTALS', x + 8, y + 14);
 }
 
@@ -1019,7 +1020,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.stroke();
   // title clear of stripes
   ctx.fillStyle = 'rgba(212,160,23,0.95)';
-  ctx.font = 'bold 24px system-ui'; ctx.textAlign = 'center';
+  ctx.font = 'bold 24px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('EMBER GATE', x + w / 2, y + 58);
   // glowing ember rune ring
   ctx.strokeStyle = 'rgba(255,120,40,0.7)';
@@ -1046,7 +1047,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2 - 20, 28, 0, Math.PI * 2); ctx.fill();
   // rune glyphs around ring
   ctx.fillStyle = 'rgba(255,180,80,0.9)';
-  ctx.font = 'bold 14px serif'; ctx.textAlign = 'center';
+  ctx.font = 'bold 19px EmberDisplay, Georgia, serif'; ctx.textAlign = 'center';
   const glyphs = ['ᚠ','ᚢ','ᚦ','ᚨ','ᚱ','ᚲ','ᚷ','ᚹ'];
   for (let i = 0; i < glyphs.length; i++) {
     const a = (i / glyphs.length) * Math.PI * 2;
@@ -1078,7 +1079,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.fillStyle = '#2a2a33';
   ctx.beginPath(); ctx.arc(l1x, l1y - 6, 9, 0, Math.PI * 2); ctx.fill();
   ctx.fillRect(l1x - 4, l1y - 2, 8, 18);
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('JEWEL LOCK', l1x, l1y + 38);
   if (s.lockCount >= 1) { ctx.strokeStyle = 'rgba(120,255,120,0.9)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(l1x, l1y, 28, 0, Math.PI * 2); ctx.stroke(); }
 
@@ -1099,7 +1100,7 @@ function drawEmberGate(ctx, s, t) {
     const num = r * 3 + c + 1;
     ctx.fillStyle = '#2a2a33';
     ctx.fillRect(kx + 16 + c * 34, ky + 60 + r * 30, 28, 26);
-    ctx.fillStyle = '#c9c9d4'; ctx.font = '12px monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#c9c9d4'; ctx.font = '17px monospace'; ctx.textAlign = 'center';
     ctx.fillText(num, kx + 30 + c * 34, ky + 78 + r * 30);
   }
   ctx.fillStyle = '#2a2a33'; ctx.fillRect(kx + 16 + 34, ky + 60 + 3 * 30, 28, 26);
@@ -1107,7 +1108,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.fillStyle = s.keypadPowered ? '#1aff6a' : '#333';
   ctx.beginPath(); ctx.arc(kx + 118, ky + 14, 5, 0, Math.PI * 2); ctx.fill();
   if (s.keypadSolved) { ctx.fillStyle = 'rgba(120,255,120,0.2)'; ctx.fillRect(kx, ky, 130, 170); }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('RUNE KEYPAD', kx + 65, ky - 10);
 
   // lock 3: numbered dial (bottom-left)
@@ -1118,7 +1119,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.beginPath(); ctx.arc(dx, dy, 66, 0, Math.PI * 2); ctx.stroke();
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
-    ctx.fillStyle = '#e8d9b8'; ctx.font = 'bold 12px monospace'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#e8d9b8'; ctx.font = 'bold 17px monospace'; ctx.textAlign = 'center';
     ctx.fillText(i, dx + Math.cos(a) * 48, dy + Math.sin(a) * 48 + 4);
     ctx.strokeStyle = 'rgba(212,160,23,0.6)'; ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -1132,18 +1133,18 @@ function drawEmberGate(ctx, s, t) {
   ctx.restore();
   ctx.fillStyle = '#1a1a22'; ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.fill();
   if (s.dialSafeOpen) { ctx.fillStyle = 'rgba(120,255,120,0.6)'; ctx.beginPath(); ctx.arc(dx, dy, 20, 0, Math.PI * 2); ctx.fill(); }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('DIAL VAULT', dx, dy + 92);
 
   // lock 4: chain + crank wheel (bottom-right)
-  const cx = x + w - 70, cy = y + h - 150;
+  const cx = x + w - 90, cy = y + h - 150;
   ctx.fillStyle = '#2a2a33';
   roundRect(ctx, cx - 70, cy - 60, 140, 120, 10);
   ctx.fill();
   ctx.strokeStyle = '#d4a017'; ctx.lineWidth = 2;
   roundRect(ctx, cx - 70, cy - 60, 140, 120, 10);
   ctx.stroke();
-  ctx.fillStyle = '#9fd6e8'; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('PORTCULLIS', cx, cy - 44);
   // chains
   ctx.strokeStyle = '#8a8a95';
@@ -1167,7 +1168,7 @@ function drawEmberGate(ctx, s, t) {
     ctx.lineTo(cx + Math.cos(a) * 20, cy + 30 + Math.sin(a) * 20);
     ctx.stroke();
   }
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('CRANK', cx, cy + 8);
   if (s.gateChainsWound) {
     ctx.fillStyle = 'rgba(255,180,80,0.25)';

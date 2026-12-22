@@ -13,7 +13,7 @@ export function drawDialZoom(ctx, s, t) {
   g.addColorStop(0,'#2a2a38'); g.addColorStop(1,'#14141e');
   ctx.fillStyle=g; roundRect(ctx,px,py,pw,ph,16); ctx.fill();
   ctx.strokeStyle='#9a8a6a'; ctx.lineWidth=3; roundRect(ctx,px,py,pw,ph,16); ctx.stroke();
-  ctx.fillStyle='#e8d9b8'; ctx.font='bold 22px system-ui'; ctx.textAlign='center';
+  ctx.fillStyle='#e8d9b8'; ctx.font='bold 22px EmberSans, system-ui, sans-serif'; ctx.textAlign='center';
   ctx.fillText('Dial Safe', px+pw/2, py+36);
 
   // dial
@@ -30,7 +30,7 @@ export function drawDialZoom(ctx, s, t) {
     ctx.lineTo(dx+Math.cos(a)*r, dy+Math.sin(a)*r);
     ctx.stroke();
     if(i%5===0){
-      ctx.fillStyle='#e8d9b8'; ctx.font='10px monospace'; ctx.textAlign='center';
+      ctx.fillStyle='#e8d9b8'; ctx.font='20px monospace'; ctx.textAlign='center';
       ctx.fillText(i, dx+Math.cos(a)*(r-22), dy+Math.sin(a)*(r-22)+3);
     }
   }
@@ -45,7 +45,7 @@ export function drawDialZoom(ctx, s, t) {
   ctx.fillText(String(s.dialValue||0).padStart(2,'0'), dx, dy+r+40);
 
   // sequence entered
-  ctx.fillStyle='#e8d9b8'; ctx.font='14px system-ui';
+  ctx.fillStyle='#e8d9b8'; ctx.font='19px EmberSans, system-ui, sans-serif';
   ctx.fillText('Entered: ' + (s.dialConfirmed.join('  ') || '—'), px+pw/2, py+360);
 
   // controls
@@ -90,7 +90,7 @@ function drawButton(ctx,x,y,w,h,label,color,action){
   ctx.fillStyle=color;
   roundRect(ctx,x,y,w,h,8); ctx.fill();
   ctx.strokeStyle='rgba(255,255,255,0.3)'; ctx.lineWidth=1.5; roundRect(ctx,x,y,w,h,8); ctx.stroke();
-  ctx.fillStyle='#f2e6c9'; ctx.font='bold 16px system-ui'; ctx.textAlign='center';
+  ctx.fillStyle='#f2e6c9'; ctx.font='bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign='center';
   ctx.fillText(label, x+w/2, y+h/2+6);
 }
 function roundRect(ctx,x,y,w,h,r){
