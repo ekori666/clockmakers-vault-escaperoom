@@ -180,12 +180,12 @@ function drawDragon(ctx, s, t) {
   ctx.beginPath();
   ctx.ellipse(dx + 25, dy + 20, 95, 55, -0.25, 0, Math.PI * 2);
   ctx.fill();
-  // belly plate lines
-  ctx.strokeStyle = 'rgba(120,90,30,0.5)';
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 6; i++) {
+  // belly plate arcs
+  ctx.strokeStyle = 'rgba(120,90,30,0.6)';
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 5; i++) {
     ctx.beginPath();
-    ctx.ellipse(dx + 25, dy + 20, 95 - i * 12, 55 - i * 8, -0.25, 0, Math.PI * 2);
+    ctx.ellipse(dx + 25, dy + 20, 90 - i * 14, 50 - i * 10, -0.25, 0.1, Math.PI - 0.1);
     ctx.stroke();
   }
   // head with snout
@@ -210,6 +210,21 @@ function drawDragon(ctx, s, t) {
     const sy = hy + 2 - i * 10 + Math.sin(t * 0.003 + i) * 5;
     ctx.beginPath(); ctx.arc(sx, sy, 5 + i * 2, 0, Math.PI * 2); ctx.fill();
   }
+  // ear frill
+  ctx.fillStyle = '#2a5a4a';
+  ctx.beginPath();
+  ctx.moveTo(hx + 18, hy - 20);
+  ctx.lineTo(hx + 40, hy - 40);
+  ctx.lineTo(hx + 34, hy - 8);
+  ctx.closePath();
+  ctx.fill();
+  // jaw line
+  ctx.strokeStyle = '#0a2a1a';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(hx - 30, hy + 18);
+  ctx.lineTo(hx - 58, hy + 10);
+  ctx.stroke();
   // horns
   ctx.fillStyle = '#d4a017';
   ctx.beginPath();
@@ -275,9 +290,6 @@ function drawDragon(ctx, s, t) {
   ctx.lineTo(dx + 58, dy + 116);
   ctx.closePath();
   ctx.fill();
-  ctx.fillStyle = 'rgba(255,200,120,0.6)';
-  ctx.font = '11px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('SLEEPING DRAGON', dx, dy + 150);
 }
 
 function drawHoardTally(ctx, s) {
@@ -316,14 +328,14 @@ function drawTreasurePiles(ctx, s, t) {
   for (let m = 0; m < 3; m++) {
     const mx = x + 40 + m * 110;
     const my = y + 50;
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 12; i++) {
       const cx2 = mx + (i * 11) % 40 - 20;
       const cy2 = my + (i * 7) % 16 - 8;
       ctx.fillStyle = i % 2 === 0 ? '#d4a017' : '#e8d08a';
-      ctx.beginPath(); ctx.arc(cx2, cy2, 4 + (i % 2), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx2, cy2, 6 + (i % 2) * 2, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = 'rgba(0,0,0,0.3)';
       ctx.lineWidth = 0.8;
-      ctx.beginPath(); ctx.arc(cx2, cy2, 4 + (i % 2), 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx2, cy2, 6 + (i % 2) * 2, 0, Math.PI * 2); ctx.stroke();
     }
   }
   // goblets, crown, gems
@@ -374,8 +386,6 @@ function drawRelicChest(ctx, s, t) {
   // lock
   ctx.fillStyle = '#e040fb';
   ctx.beginPath(); ctx.arc(x + w / 2, y + 34, 11, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 8px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('JEWEL', x + w / 2, y + 37);
   // bands
   ctx.strokeStyle = 'rgba(212,160,23,0.5)';
   ctx.lineWidth = 2;
@@ -424,22 +434,37 @@ function drawHoardRug(ctx, s) {
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 10);
   ctx.stroke();
-  ctx.strokeStyle = 'rgba(224,180,40,0.3)';
+  // fringe
+  ctx.strokeStyle = 'rgba(224,180,40,0.6)';
   ctx.lineWidth = 1;
-  for (let i = 0; i < 5; i++) {
-    ctx.beginPath(); ctx.moveTo(x + 16, y + 12 + i * 9); ctx.lineTo(x + w - 16, y + 12 + i * 9); ctx.stroke();
+  for (let i = 0; i < 18; i++) {
+    ctx.beginPath();
+    ctx.moveTo(x + 10 + i * 18, y + 2);
+    ctx.lineTo(x + 10 + i * 18, y - 6);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x + 10 + i * 18, y + h - 2);
+    ctx.lineTo(x + 10 + i * 18, y + h + 6);
+    ctx.stroke();
   }
+  // border bands
   ctx.strokeStyle = 'rgba(224,180,40,0.5)';
   ctx.lineWidth = 2;
   ctx.strokeRect(x + 8, y + 8, w - 16, h - 16);
-  ctx.fillStyle = 'rgba(224,180,40,0.45)';
-  ctx.beginPath();
-  ctx.moveTo(x + w / 2, y + 12);
-  ctx.lineTo(x + w / 2 + 18, y + h / 2);
-  ctx.lineTo(x + w / 2, y + h - 8);
-  ctx.lineTo(x + w / 2 - 18, y + h / 2);
-  ctx.closePath();
-  ctx.fill();
+  ctx.strokeRect(x + 14, y + 14, w - 28, h - 28);
+  // repeated diamonds
+  ctx.fillStyle = 'rgba(224,180,40,0.4)';
+  for (let i = 0; i < 4; i++) {
+    const dx2 = x + 40 + i * 85;
+    const dy2 = y + h / 2;
+    ctx.beginPath();
+    ctx.moveTo(dx2, dy2 - 12);
+    ctx.lineTo(dx2 + 12, dy2);
+    ctx.lineTo(dx2, dy2 + 12);
+    ctx.lineTo(dx2 - 12, dy2);
+    ctx.closePath();
+    ctx.fill();
+  }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
   ctx.fillText('HOARD RUG', x + 8, y + 14);
 }
@@ -449,7 +474,7 @@ function drawBonePile(ctx, s) {
   ctx.fillStyle = '#c9c0a8';
   for (let i = 0; i < 7; i++) {
     ctx.save();
-    ctx.translate(x + 12 + i * 15, y + 18 + (i % 3) * 8);
+    ctx.translate(x + 12 + i * 15, y + 26 + (i % 3) * 6);
     ctx.rotate(i * 0.35);
     ctx.fillRect(-11, -3, 22, 6);
     ctx.beginPath(); ctx.arc(-11, 0, 4, 0, Math.PI * 2); ctx.fill();
@@ -457,7 +482,7 @@ function drawBonePile(ctx, s) {
     ctx.restore();
   }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('BONE PILE', x + 8, y + 14);
+  ctx.fillText('BONE PILE', x + 8, y - 4);
 }
 
 function drawKnightStatue(ctx, s) {
@@ -474,6 +499,15 @@ function drawKnightStatue(ctx, s) {
   ctx.fillStyle = '#3a3a44';
   ctx.fillRect(x + 10, y + 205, 16, 8);
   ctx.fillRect(x + 34, y + 205, 16, 8);
+  // cape
+  ctx.fillStyle = '#5a2a6a';
+  ctx.beginPath();
+  ctx.moveTo(x + 10, y + 46);
+  ctx.lineTo(x - 6, y + 170);
+  ctx.lineTo(x + w + 6, y + 170);
+  ctx.lineTo(x + w - 10, y + 46);
+  ctx.closePath();
+  ctx.fill();
   // body armor
   const body = ctx.createLinearGradient(x, y + 50, x + w, y + 150);
   body.addColorStop(0, '#7a7a8a');
@@ -530,7 +564,6 @@ function drawKnightStatue(ctx, s) {
   ctx.fillRect(x - 8, y + 148, 8, 6);
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
   ctx.fillText('KNIGHT', x + 8, y + 14);
-  ctx.fillText('GEM', x + 8, y + 165);
 }
 function drawStainedGlass(ctx, s, t) {
   const x = 430, y = 70, w = 240, h = 150;
@@ -571,10 +604,17 @@ function drawStainedGlass(ctx, s, t) {
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(x + w / 2, y + 4); ctx.lineTo(x + w / 2, y + h - 4); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(x + 8, y + h / 2); ctx.lineTo(x + w - 8, y + h / 2); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + 8, y + 8); ctx.lineTo(x + w - 8, y + h - 8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + w - 8, y + 8); ctx.lineTo(x + 8, y + h - 8); ctx.stroke();
+  // sun/moon motif
+  ctx.fillStyle = 'rgba(255,220,120,0.8)';
+  ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(30,30,60,0.9)';
+  ctx.beginPath(); ctx.arc(x + w / 2 + 6, y + h / 2 - 4, 14, 0, Math.PI * 2); ctx.fill();
   // mirror angle glyphs
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 12px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('MIRROR ANGLES', x + w / 2, y + h - 6);
+  ctx.fillText('MIRROR ANGLES', x + w / 2, y + h - 10);
   ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
   ctx.fillText('STAINED GLASS', x + 8, y + 14);
 }
@@ -600,8 +640,6 @@ function drawWarBanners(ctx, s) {
     ctx.stroke();
     ctx.fillStyle = '#8a6a3a';
     ctx.fillRect(bx - 3, by - 4, 4, 58);
-    ctx.fillStyle = '#e8f6fa'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
-    ctx.fillText(names[i], bx + 15, by + 66);
   }
   ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
   ctx.fillText('Order: ruby, emerald, sapphire, amber', x + w / 2, y + h - 10);
@@ -631,16 +669,14 @@ function drawTapestry(ctx, s) {
   // circled runes
   ctx.fillStyle = '#ff8a3d';
   ctx.font = 'bold 32px serif'; ctx.textAlign = 'center';
-  ctx.fillText('4', x + 60, y + 95);
-  ctx.fillText('7', x + 140, y + 135);
+  ctx.fillText('4', x + 55, y + 42);
+  ctx.fillText('7', x + 145, y + 78);
   ctx.strokeStyle = '#ff8a3d';
   ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.arc(x + 60, y + 86, 18, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.arc(x + 140, y + 126, 18, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + 55, y + 42, 16, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + 145, y + 78, 16, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = '#9fd6e8'; ctx.font = '10px system-ui'; ctx.textAlign = 'left';
   ctx.fillText('TAPESTRY', x + 8, y + 14);
-  ctx.font = '9px system-ui';
-  ctx.fillText('mirror crank hidden', x + 8, y + h - 8);
 }
 
 function drawBellRack(ctx, s, t) {
@@ -727,7 +763,7 @@ function drawMirrorArray(ctx, s, t) {
 }
 
 function drawSunSeal(ctx, s, t) {
-  const x = 640, y = 440, w = 110, h = 110;
+  const x = 635, y = 440, w = 110, h = 110;
   ctx.fillStyle = 'rgba(30,20,10,0.9)';
   ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2, 46, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#d4a017';
@@ -742,7 +778,7 @@ function drawSunSeal(ctx, s, t) {
 }
 
 function drawBrazier(ctx, s, t) {
-  const x = 760, y = 440, w = 120, h = 120;
+  const x = 750, y = 440, w = 120, h = 120;
   ctx.fillStyle = 'rgba(20,16,30,0.9)';
   roundRect(ctx, x, y, w, h, 8);
   ctx.fill();
@@ -761,16 +797,16 @@ function drawBrazier(ctx, s, t) {
   if (s.brazierLit) {
     const flick = 0.9 + 0.1 * Math.sin(t * 0.01);
     for (let i = 0; i < 3; i++) {
-      const fx = x + w / 2 - 12 + i * 12;
-      const fh = 38 + Math.sin(t * 0.008 + i) * 8;
+      const fx = x + w / 2 - 14 + i * 14;
+      const fh = 46 + Math.sin(t * 0.008 + i) * 10;
       const fg = ctx.createLinearGradient(fx, y + 62, fx, y + 62 - fh);
       fg.addColorStop(0, 'rgba(255,80,20,0.9)');
       fg.addColorStop(0.6, 'rgba(255,180,40,0.7)');
       fg.addColorStop(1, 'rgba(255,220,120,0)');
       ctx.fillStyle = fg;
       ctx.beginPath();
-      ctx.moveTo(fx - 7, y + 62);
-      ctx.quadraticCurveTo(fx, y + 62 - fh, fx + 7, y + 62);
+      ctx.moveTo(fx - 8, y + 62);
+      ctx.quadraticCurveTo(fx, y + 62 - fh, fx + 8, y + 62);
       ctx.fill();
     }
     const gl = ctx.createRadialGradient(x + w / 2, y + 50, 4, x + w / 2, y + 50, 60);
@@ -819,35 +855,36 @@ function drawBalanceScales(ctx, s, t) {
       }
     }
   }
-  ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
   const total = (s.scaleGems & 1 ? 5 : 0) + (s.scaleGems & 2 ? 4 : 0) + (s.scaleGems & 4 ? 3 : 0);
-  ctx.fillText(s.scalesSolved ? 'BALANCED' : `total ${total}/12`, x + w / 2, y + h + 12);
+  ctx.fillStyle = '#cfeaf2'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
+  ctx.fillText(s.scalesSolved ? 'BALANCED' : `total ${total}/12`, x + w / 2, y + h - 8);
 }
 
 function drawLedger(ctx, s) {
   const x = 640, y = 560, w = 160, h = 65;
-  ctx.fillStyle = '#e8f0f4';
+  // book cover
+  ctx.fillStyle = '#6a4a2a';
   roundRect(ctx, x, y, w, h, 8);
   ctx.fill();
-  ctx.strokeStyle = '#5a9ab0';
+  ctx.strokeStyle = '#d4a017';
   ctx.lineWidth = 2;
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
-  // book spine
+  // pages
+  ctx.fillStyle = '#f0e8d8';
+  roundRect(ctx, x + 6, y + 6, w - 12, h - 12, 4);
+  ctx.fill();
+  // spine
   ctx.fillStyle = '#8a6a3a';
   ctx.fillRect(x + w / 2 - 2, y + 6, 4, h - 12);
-  ctx.fillStyle = '#1a2a34'; ctx.font = 'bold 11px serif'; ctx.textAlign = 'center';
-  ctx.fillText('LEDGER', x + w / 4, y + 16);
-  ctx.fillText('LEDGER', x + 3 * w / 4, y + 16);
-  ctx.font = '10px system-ui'; ctx.textAlign = 'left';
-  ctx.fillText('Gem total: 12', x + 10, y + 32);
-  ctx.fillText('rubies 5', x + 10, y + 46);
-  ctx.fillText('emeralds 4', x + 90, y + 32);
-  ctx.fillText('sapphires 3', x + 90, y + 46);
+  ctx.font = '9px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText('Gem total: 12', x + 12, y + 34);
+  ctx.fillText('rubies 5', x + 12, y + 48);
+  ctx.fillText('emeralds 4', x + 88, y + 34);
+  ctx.fillText('sapphires 3', x + 88, y + 48);
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
   ctx.fillText('LEDGER', x + 8, y + 14);
 }
-
 function drawPotionShelf(ctx, s) {
   const x = 430, y = 350, w = 170, h = 70;
   ctx.fillStyle = 'rgba(20,16,30,0.9)';
@@ -883,22 +920,32 @@ function drawCrystalCluster(ctx, s, t) {
   const gl = 0.6 + 0.4 * Math.sin(t * 0.006);
   const colors = ['#7fd1e8', '#a060ff', '#ff8a3d'];
   for (let i = 0; i < 5; i++) {
-    ctx.fillStyle = colors[i % colors.length];
+    const cx2 = x + 18 + i * 18;
+    const top = y + 14 + (i % 3) * 6;
     ctx.globalAlpha = gl;
+    // left half
+    ctx.fillStyle = colors[i % colors.length];
     ctx.beginPath();
     ctx.moveTo(x + 12 + i * 18, y + h);
-    ctx.lineTo(x + 18 + i * 18, y + 14 + (i % 3) * 6);
-    ctx.lineTo(x + 24 + i * 18, y + h);
+    ctx.lineTo(cx2, top);
+    ctx.lineTo(cx2, y + h);
     ctx.closePath();
     ctx.fill();
-    // facet highlight
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    // right half darker
+    ctx.fillStyle = 'rgba(0,0,0,0.35)';
     ctx.beginPath();
-    ctx.moveTo(x + 18 + i * 18, y + 14 + (i % 3) * 6);
-    ctx.lineTo(x + 15 + i * 18, y + h - 8);
-    ctx.lineTo(x + 18 + i * 18, y + h - 2);
+    ctx.moveTo(cx2, top);
+    ctx.lineTo(x + 24 + i * 18, y + h);
+    ctx.lineTo(cx2, y + h);
     ctx.closePath();
     ctx.fill();
+    // facet edge
+    ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cx2, top);
+    ctx.lineTo(cx2, y + h);
+    ctx.stroke();
   }
   ctx.globalAlpha = 1;
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'left';
@@ -984,7 +1031,38 @@ function drawEmberGate(ctx, s, t) {
   ctx.beginPath();
   ctx.arc(x + w / 2, y + h / 2 - 20, 150, 0, Math.PI * 2);
   ctx.fill();
-
+  // inner ember detail
+  ctx.strokeStyle = 'rgba(255,120,40,0.35)';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2 - 20, 90, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2 - 20, 40, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x + w / 2 - 90, y + h / 2 - 20);
+  ctx.lineTo(x + w / 2 + 90, y + h / 2 - 20);
+  ctx.moveTo(x + w / 2, y + h / 2 - 110);
+  ctx.lineTo(x + w / 2, y + h / 2 + 70);
+  ctx.stroke();
+  ctx.fillStyle = 'rgba(255,140,40,0.25)';
+  ctx.beginPath(); ctx.arc(x + w / 2, y + h / 2 - 20, 28, 0, Math.PI * 2); ctx.fill();
+  // rune glyphs around ring
+  ctx.fillStyle = 'rgba(255,180,80,0.9)';
+  ctx.font = 'bold 14px serif'; ctx.textAlign = 'center';
+  const glyphs = ['ᚠ','ᚢ','ᚦ','ᚨ','ᚱ','ᚲ','ᚷ','ᚹ'];
+  for (let i = 0; i < glyphs.length; i++) {
+    const a = (i / glyphs.length) * Math.PI * 2;
+    const gx = x + w / 2 + Math.cos(a) * 150;
+    const gy = y + h / 2 - 20 + Math.sin(a) * 150;
+    ctx.fillText(glyphs[i], gx, gy + 5);
+  }
+  // chain draped across
+  ctx.strokeStyle = '#9a8a6a';
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.moveTo(x + 20, y + 40);
+  for (let i = 0; i <= 8; i++) {
+    ctx.lineTo(x + 20 + i * (w - 40) / 8, y + 40 + Math.sin(i * 0.8) * 12);
+  }
+  ctx.stroke();
   // FOUR locks in a 2x2 grid
   // lock 1: jeweled keyhole plate (top-left)
   const l1x = x + 50, l1y = y + 90;
@@ -994,13 +1072,15 @@ function drawEmberGate(ctx, s, t) {
   ctx.strokeStyle = '#d4a017'; ctx.lineWidth = 2;
   roundRect(ctx, l1x - 36, l1y - 36, 72, 84, 8);
   ctx.stroke();
-  ctx.fillStyle = '#e040fb';
-  ctx.beginPath(); ctx.arc(l1x, l1y, 20, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('KEY', l1x, l1y + 4);
-  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui';
+  // brass keyhole plate
+  ctx.fillStyle = '#b07a3a';
+  ctx.beginPath(); ctx.arc(l1x, l1y, 24, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#2a2a33';
+  ctx.beginPath(); ctx.arc(l1x, l1y - 6, 9, 0, Math.PI * 2); ctx.fill();
+  ctx.fillRect(l1x - 4, l1y - 2, 8, 18);
+  ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
   ctx.fillText('JEWEL LOCK', l1x, l1y + 38);
-  if (s.lockCount >= 1) { ctx.fillStyle = 'rgba(120,255,120,0.9)'; ctx.beginPath(); ctx.arc(l1x, l1y, 13, 0, Math.PI * 2); ctx.fill(); }
+  if (s.lockCount >= 1) { ctx.fillStyle = 'rgba(120,255,120,0.9)'; ctx.beginPath(); ctx.arc(l1x, l1y, 16, 0, Math.PI * 2); ctx.fill(); }
 
   // lock 2: rune keypad (top-right)
   const kx = x + 190, ky = y + 80;
@@ -1053,7 +1133,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.fillStyle = '#1a1a22'; ctx.beginPath(); ctx.arc(dx, dy, 14, 0, Math.PI * 2); ctx.fill();
   if (s.dialSafeOpen) { ctx.fillStyle = 'rgba(120,255,120,0.6)'; ctx.beginPath(); ctx.arc(dx, dy, 20, 0, Math.PI * 2); ctx.fill(); }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('DIAL VAULT', dx, dy + 84);
+  ctx.fillText('DIAL VAULT', dx, dy + 74);
 
   // lock 4: chain + crank wheel (bottom-right)
   const cx = x + w - 70, cy = y + h - 150;
@@ -1088,7 +1168,7 @@ function drawEmberGate(ctx, s, t) {
     ctx.stroke();
   }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '9px system-ui'; ctx.textAlign = 'center';
-  ctx.fillText('CRANK', cx, cy + 62);
+  ctx.fillText('CRANK', cx, cy + 50);
   if (s.gateChainsWound) {
     ctx.fillStyle = 'rgba(255,180,80,0.25)';
     ctx.fillRect(cx - 70, cy - 60, 140, 120);
