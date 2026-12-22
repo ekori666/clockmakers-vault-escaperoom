@@ -1,6 +1,6 @@
 import { beep, buzz } from './audio.js';
 
-export const KEYPAD_CODE = '4207';
+export const KEYPAD_CODE = '3147';
 
 export function openKeypad(s) { s.keypadDigits = []; }
 
@@ -12,6 +12,7 @@ export function pressKey(s, digit) {
     const code = s.keypadDigits.join('');
     if (code === KEYPAD_CODE) {
       s.keypadSolved = true;
+      s.chimeCoverOpen = true;
       s.keypadShake = 0;
       s.lockCount = (s.lockCount||0)+1;
       s.lockBursts.push({ x: 820, y: 380, t: 0, color: '#1aff6a' });
@@ -29,12 +30,12 @@ export function clearKeypad(s) { s.keypadDigits = []; }
 
 export function drawKeypadZoom(ctx, s, t) {
   const W=ctx.canvas.width,H=ctx.canvas.height;
-  ctx.fillStyle='rgba(0,0,0,0.68)';
+  ctx.fillStyle='rgba(0,0,0,0.15)';
   ctx.fillRect(0,0,W,H);
   const pw=420, ph=600;
   const px=(W-pw)/2, py=(H-ph)/2;
   const g=ctx.createLinearGradient(px,py,px,py+ph);
-  g.addColorStop(0,'#2a2a38'); g.addColorStop(1,'#14141e');
+  g.addColorStop(0,'#5a5a76'); g.addColorStop(1,'#3a3a54');
   ctx.fillStyle=g;
   roundRect(ctx,px,py,pw,ph,16); ctx.fill();
   ctx.strokeStyle='#7a7a8a'; ctx.lineWidth=3; roundRect(ctx,px,py,pw,ph,16); ctx.stroke();

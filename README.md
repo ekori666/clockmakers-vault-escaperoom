@@ -1,13 +1,13 @@
-# The Bathysphere Hatch
+# The Ember Dragon Vault
 
 An original offline escape room game for the make.fun bounty
 [best-escape-room-game-20261221-1600](https://make.fun/c/best-escape-room-game-20261221-1600).
 
 ## Description
 
-You are trapped in a bathysphere on the ocean floor. Three locks guard the hatch.
-Oxygen is falling. Every code is written somewhere in the cabin, in plain sight.
-Find the tools, read the clues, and escape before dawn.
+You are trapped in a dragon-guarded treasure vault. Four locks guard the ember gate.
+The dragon sleeps on the hoard. Every code is written somewhere in the vault, in plain sight.
+Steal the Heart Ruby and escape before the dragon wakes.
 
 ## Deliverables
 
@@ -19,11 +19,11 @@ Find the tools, read the clues, and escape before dawn.
 
 ## Requirements
 
-- A complete escape room game in one room in a single frame: 3 locks, 18 clue hotspots,
-  9 inventory tools, 6 mechanisms, a keypad, and a dial safe.
+- A complete escape room game in one room in a single frame: 4 locks, 24 clue hotspots,
+  12 inventory tools, 8 mechanisms, a rune keypad, and a dial vault.
 - Original art, sounds, music, and names.
 - Runs offline in desktop Chrome with keyboard and mouse.
-- Marketed numbers asserted in code: 3 locks, 18 clues, 9 tools, 6 mechanisms.
+- Marketed numbers asserted in code: 4 locks, 24 clues, 12 tools, 8 mechanisms.
 
 ## Play locally
 

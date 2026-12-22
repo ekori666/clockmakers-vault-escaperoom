@@ -75,10 +75,9 @@ function confirmDial(s) {
       s.lockBursts.push({ x: 975, y: 435, t: 0, color: '#1aff6a' });
       clunk();
       // pickup items
-      if (!s.items.includes('hatchKey')) s.items.push('hatchKey');
-      if (!s.items.includes('winchCrank')) s.items.push('winchCrank');
-      s.flyItems.push({ id:'hatchKey', from:{x:975,y:435}, t:0 });
-      s.flyItems.push({ id:'winchCrank', from:{x:975,y:435}, t:0 });
+      if (!s.items.includes('gateCrank')) { s.items.push('gateCrank'); s.flyItems.push({ id:'gateCrank', from:{x:975,y:435}, t:0 }); }
+      if (!s.items.includes('emberKey')) { s.items.push('emberKey'); s.flyItems.push({ id:'emberKey', from:{x:975,y:435}, t:0 }); }
+      if (!s.items.includes('heartRuby')) { s.items.push('heartRuby'); s.flyItems.push({ id:'heartRuby', from:{x:975,y:435}, t:0 }); }
     }
   } else {
     buzz();

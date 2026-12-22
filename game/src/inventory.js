@@ -1,4 +1,4 @@
-import { ITEMS } from './data.js';
+import { ITEMS, TOOL_COUNT } from './data.js';
 
 export function itemDef(id) { return ITEMS.find(i => i.id === id); }
 
@@ -21,42 +21,54 @@ export function drawIcon(ctx, id, cx, cy, size) {
   ctx.translate(cx, cy);
   const s = size;
   ctx.fillStyle = def ? def.color : '#888';
-  if (id === 'brassKey') {
+  if (id === 'jeweledKey') {
     ctx.fillRect(-s*0.35, -s*0.1, s*0.7, s*0.2);
     ctx.beginPath(); ctx.arc(-s*0.35, 0, s*0.18, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.08,0,Math.PI*2); ctx.fill();
-  } else if (id === 'wrench') {
-    ctx.fillRect(-s*0.4, -s*0.08, s*0.8, s*0.16);
-    ctx.beginPath(); ctx.arc(-s*0.4,0,s*0.18,0,Math.PI*2); ctx.fill();
-    ctx.beginPath(); ctx.arc(s*0.35,0,s*0.12,0,Math.PI*2); ctx.fill();
-  } else if (id === 'fuseCell') {
-    ctx.fillRect(-s*0.25, -s*0.4, s*0.5, s*0.8);
-    ctx.fillStyle = '#ffcc66'; ctx.fillRect(-s*0.15, -s*0.3, s*0.3, s*0.2);
-    ctx.fillStyle = '#ffcc66'; ctx.fillRect(-s*0.15, s*0.1, s*0.3, s*0.2);
-  } else if (id === 'diveNote') {
+    ctx.fillStyle = def.color; ctx.beginPath(); ctx.arc(s*0.25, 0, s*0.12, 0, Math.PI*2); ctx.fill();
+  } else if (id === 'crowbar') {
+    ctx.fillRect(-s*0.4, -s*0.06, s*0.8, s*0.12);
+    ctx.beginPath(); ctx.arc(-s*0.4,0,s*0.16,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s*0.38,0,s*0.12,0,Math.PI*2); ctx.fill();
+  } else if (id === 'loreScroll') {
     ctx.fillRect(-s*0.3, -s*0.35, s*0.6, s*0.7);
-    ctx.fillStyle = '#3a2a1e'; ctx.fillRect(-s*0.2, -s*0.2, s*0.4, 0.08*s);
-    ctx.fillRect(-s*0.2, 0, s*0.4, 0.08*s);
-  } else if (id === 'loupe') {
+    ctx.fillStyle = '#3a2a1e'; ctx.fillRect(-s*0.22, -s*0.2, s*0.44, 0.08*s);
+    ctx.fillRect(-s*0.22, 0, s*0.44, 0.08*s);
+    ctx.fillRect(-s*0.22, s*0.2, s*0.44, 0.08*s);
+  } else if (id === 'magnifier') {
     ctx.strokeStyle = def.color; ctx.lineWidth = Math.max(2, s*0.1);
     ctx.beginPath(); ctx.arc(0,0,s*0.32,0,Math.PI*2); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(s*0.22,s*0.22); ctx.lineTo(s*0.45,s*0.45); ctx.stroke();
-  } else if (id === 'valveHandle') {
-    ctx.beginPath(); ctx.arc(0,0,s*0.22,0,Math.PI*2); ctx.fill();
+  } else if (id === 'emberCrystal') {
+    ctx.beginPath(); ctx.moveTo(0,-s*0.4); ctx.lineTo(s*0.3,s*0.1); ctx.lineTo(s*0.15,s*0.4); ctx.lineTo(-s*0.15,s*0.4); ctx.lineTo(-s*0.3,s*0.1); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.globalAlpha = 0.5; ctx.beginPath(); ctx.arc(0,0,s*0.12,0,Math.PI*2); ctx.fill(); ctx.globalAlpha = 1;
+  } else if (id === 'mirrorCrank') {
+    ctx.fillRect(-s*0.4, -s*0.06, s*0.8, s*0.12);
+    ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.18,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(s*0.35,0,s*0.18,0,Math.PI*2); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0,0,s*0.08,0,Math.PI*2); ctx.fill();
-    ctx.fillRect(-s*0.05, -s*0.4, s*0.1, s*0.8);
-  } else if (id === 'sonarStylus') {
-    ctx.fillRect(-s*0.08, -s*0.4, s*0.16, s*0.8);
-    ctx.beginPath(); ctx.arc(0, -s*0.4, s*0.12, 0, Math.PI*2); ctx.fill();
-  } else if (id === 'winchCrank') {
+  } else if (id === 'bellMallet') {
+    ctx.fillRect(-s*0.08, -s*0.4, s*0.16, s*0.5);
+    ctx.beginPath(); ctx.arc(0, s*0.15, s*0.2, 0, Math.PI*2); ctx.fill();
+  } else if (id === 'gemPouch') {
+    ctx.beginPath(); ctx.arc(0,0,s*0.3,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(8,s*0.35)}px system-ui`; ctx.textAlign='center'; ctx.fillText('G',0,s*0.12);
+  } else if (id === 'potionFlask') {
+    ctx.beginPath(); ctx.moveTo(-s*0.2,-s*0.35); ctx.lineTo(s*0.2,-s*0.35); ctx.lineTo(s*0.25,s*0.35); ctx.lineTo(-s*0.25,s*0.35); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.globalAlpha=0.4; ctx.fillRect(-s*0.15,-s*0.2,s*0.3,s*0.3); ctx.globalAlpha=1;
+  } else if (id === 'gateCrank') {
     ctx.fillRect(-s*0.4, -s*0.06, s*0.8, s*0.12);
     ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.16,0,Math.PI*2); ctx.fill();
     ctx.beginPath(); ctx.arc(s*0.35,0,s*0.16,0,Math.PI*2); ctx.fill();
-  } else if (id === 'hatchKey') {
+    ctx.fillStyle = '#fff'; ctx.fillRect(-s*0.05,-s*0.4,s*0.1,s*0.8);
+  } else if (id === 'emberKey') {
     ctx.fillRect(-s*0.35, -s*0.1, s*0.7, s*0.2);
     ctx.beginPath(); ctx.arc(-s*0.35, 0, s*0.18, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-s*0.35,0,s*0.08,0,Math.PI*2); ctx.fill();
     ctx.fillStyle = def.color; ctx.fillRect(s*0.25, -s*0.06, s*0.15, s*0.12);
+  } else if (id === 'heartRuby') {
+    ctx.beginPath(); ctx.moveTo(0,-s*0.35); ctx.lineTo(s*0.35,0); ctx.lineTo(0,s*0.35); ctx.lineTo(-s*0.35,0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.globalAlpha=0.5; ctx.beginPath(); ctx.arc(-s*0.08,-s*0.08,s*0.1,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
   } else {
     ctx.beginPath(); ctx.arc(0,0,s*0.3,0,Math.PI*2); ctx.fill();
   }
@@ -93,16 +105,13 @@ export function drawInventory(ctx, state, W, H) {
     state.itemRects.push({ id, x, y: slotY, w: slotSize, h: slotSize });
     i++;
   }
-  // empty slots up to TOOL_COUNT
-  for (; i < 9; i++) {
+  for (; i < TOOL_COUNT; i++) {
     const x = startX + i * step;
     ctx.fillStyle = 'rgba(20,30,40,0.35)';
     roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.fill();
     ctx.strokeStyle = 'rgba(80,160,200,0.2)'; ctx.lineWidth = 1;
     roundRect(ctx, x, slotY, slotSize, slotSize, 10); ctx.stroke();
   }
-  // ensure enough slots for 9 tools
-  // (no-op)
 }
 
 function roundRect(ctx,x,y,w,h,r){
