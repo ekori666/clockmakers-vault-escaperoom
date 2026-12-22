@@ -1137,7 +1137,7 @@ function drawEmberGate(ctx, s, t) {
   ctx.fillText('DIAL VAULT', dx, dy + 92);
 
   // lock 4: chain + crank wheel (bottom-right)
-  const cx = x + w - 90, cy = y + h - 150;
+  const cx = x + w - 80, cy = y + h - 150;
   ctx.fillStyle = '#2a2a33';
   roundRect(ctx, cx - 70, cy - 60, 140, 120, 10);
   ctx.fill();
