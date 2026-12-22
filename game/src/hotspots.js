@@ -1,7 +1,7 @@
 export const HOTSPOTS = [
   { id: 'sleepingDragon', name: 'Sleeping Dragon', x: 40, y: 150, w: 320, h: 200 },
   { id: 'stainedGlass', name: 'Stained Glass', x: 430, y: 70, w: 240, h: 150 },
-  { id: 'warBanners', name: 'War Banners', x: 690, y: 70, w: 220, h: 150 },
+  { id: 'warBanners', name: 'War Banners', x: 690, y: 70, w: 180, h: 150 },
   { id: 'tapestry', name: 'Tapestry', x: 430, y: 230, w: 200, h: 110 },
   { id: 'hoardTally', name: 'Hoard Tally', x: 60, y: 76, w: 130, h: 70 },
   { id: 'hoardRug', name: 'Hoard Rug', x: 40, y: 540, w: 340, h: 60 },
@@ -13,7 +13,7 @@ export const HOTSPOTS = [
   { id: 'sunSeal', name: 'Sun Seal', x: 625, y: 425, w: 110, h: 110 },
   { id: 'bellRack', name: 'Bell Rack', x: 640, y: 230, w: 210, h: 110 },
   { id: 'balanceScales', name: 'Balance Scales', x: 430, y: 545, w: 200, h: 60 },
-  { id: 'ledger', name: 'Ledger', x: 640, y: 545, w: 200, h: 60 },
+  { id: 'ledger', name: 'Ledger', x: 640, y: 535, w: 200, h: 75 },
   { id: 'dialVault', name: 'Dial Vault', x: 880, y: 390, w: 140, h: 140 },
   { id: 'potionShelf', name: 'Potion Shelf', x: 430, y: 350, w: 170, h: 70 },
   { id: 'portcullis', name: 'Portcullis', x: 1110, y: 400, w: 140, h: 120 },
