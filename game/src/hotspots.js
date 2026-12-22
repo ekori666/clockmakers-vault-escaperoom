@@ -9,7 +9,7 @@ export const HOTSPOTS = [
   { id: 'floorGrate', name: 'Floor Grate', x: 200, y: 425, w: 80, h: 70 },
   { id: 'brazierSocket', name: 'Brazier', x: 740, y: 415, w: 120, h: 120 },
   { id: 'runeKeypad', name: 'Rune Keypad', x: 1062, y: 162, w: 146, h: 186 },
-  { id: 'mirrorArray', name: 'Mirror Array', x: 430, y: 430, w: 190, h: 105 },
+  { id: 'mirrorArray', name: 'Mirror Array', x: 430, y: 430, w: 190, h: 95 },
   { id: 'sunSeal', name: 'Sun Seal', x: 625, y: 425, w: 110, h: 110 },
   { id: 'bellRack', name: 'Bell Rack', x: 640, y: 230, w: 210, h: 110 },
   { id: 'balanceScales', name: 'Balance Scales', x: 430, y: 545, w: 200, h: 60 },

@@ -308,9 +308,9 @@ function drawHoardTally(ctx, s) {
   ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'center';
   ctx.fillText('HOARD TALLY', x + w / 2, y + 20);
   ctx.font = 'bold 30px monospace';
-  ctx.fillText('31', x + w / 2, y + 56);
+  ctx.fillText('31', x + w / 2, y + 40);
   ctx.font = '20px EmberSans, system-ui, sans-serif';
-  ctx.fillText('gold marks', x + w / 2, y + 64);
+  ctx.fillText('gold marks', x + w / 2, y + 66);
 }
 
 function drawTreasurePiles(ctx, s, t) {
@@ -482,8 +482,9 @@ function drawBonePile(ctx, s) {
     ctx.restore();
   }
   ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
-  ctx.font = '18px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText('BONE PILE', x + 8, y - 20);
+  ctx.font = '16px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('BONE', x + 4, y - 24);
+  ctx.fillText('PILE', x + 4, y - 8);
 }
 
 function drawKnightStatue(ctx, s) {
@@ -719,7 +720,7 @@ function drawBellRack(ctx, s, t) {
 }
 
 function drawMirrorArray(ctx, s, t) {
-  const x = 430, y = 430, w = 190, h = 105;
+  const x = 430, y = 430, w = 190, h = 95;
   ctx.fillStyle = 'rgba(16,20,30,0.9)';
   roundRect(ctx, x, y, w, h, 8);
   ctx.fill();
@@ -832,7 +833,7 @@ function drawBalanceScales(ctx, s, t) {
   roundRect(ctx, x, y, w, h, 8);
   ctx.stroke();
   ctx.fillStyle = '#9fd6e8'; ctx.font = '20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText('BALANCE SCALES', x + 8, y - 12);
+  ctx.fillText('BALANCE SCALES', x + 8, y + 8);
   // base
   ctx.fillStyle = '#8a6a3a';
   ctx.fillRect(x + w / 2 - 3, y + 22, 6, 36);
