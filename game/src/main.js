@@ -418,8 +418,9 @@ function drawTitle() {
   for (const r of rules) { ctx.fillText(r, px + 40, ly); ly += 20; }
 
   ctx.fillStyle = '#7fd1e8'; ctx.font = 'italic 18px EmberSans, system-ui, sans-serif';
-  ctx.fillText('Fairness: Every code is written somewhere in this vault — no guessing, no lockouts, hints always available.', px + 40, ly + 6);
-
+  ctx.fillStyle = '#7fd1e8'; ctx.font = 'italic 18px EmberSans, system-ui, sans-serif';
+  ctx.fillText('Fairness: Every code is written somewhere in this vault -', px + 40, ly + 6);
+  ctx.fillText('no guessing, no lockouts, hints always available.', px + 40, ly + 28);
   state.uiRects = [];
   const by = py + ph - 96;
   drawUIButton(px + 90, by, 190, 48, 'Play', '#5a2a1a', () => { audio.ensureAudio(); audio.startAmbient(); state.phase = 'play'; state.timer = 0; });
@@ -465,13 +466,13 @@ function drawHUD() {
 
   function chip(cx, label, value, color) {
     ctx.fillStyle = 'rgba(20,10,30,0.9)';
-    roundRect(ctx, cx, 14, 118, 36, 8); ctx.fill();
+    roundRect(ctx, cx, 14, 118, 44, 8); ctx.fill();
     ctx.strokeStyle = color; ctx.lineWidth = 1.5;
-    roundRect(ctx, cx, 14, 118, 36, 8); ctx.stroke();
+    roundRect(ctx, cx, 14, 118, 44, 8); ctx.stroke();
     ctx.fillStyle = '#ff8a3d'; ctx.font = 'bold 20px EmberSans, system-ui, sans-serif'; ctx.textAlign = 'left';
-    ctx.fillText(label, cx + 10, 30);
+    ctx.fillText(label, cx + 10, 28);
     ctx.fillStyle = '#ffe8d0'; ctx.font = "bold 26px EmberSans, system-ui, sans-serif";
-    ctx.fillText(value, cx + 10, 48);
+    ctx.fillText(value, cx + 10, 46);
   }
   chip(400, 'TIME', formatTime(state.timer), 'rgba(255,138,61,0.6)');
   chip(526, 'CLUES', `${state.foundClues.size}/${CLUE_COUNT}`, 'rgba(255,138,61,0.6)');
@@ -479,20 +480,20 @@ function drawHUD() {
 
   let bx = 790;
   const by = 16;
-  drawSmallButton(bx, by, 70, 30, 'Hint (H)', () => {
+  drawSmallButton(bx, by, 64, 30, 'Hint', () => {
     const key = currentHintKey(state);
     const lvl = state.hintLevels[key] || 0;
     if (lvl < 3) { flash('Hint: ' + HINTS[key][lvl]); state.hintLevels[key] = lvl + 1; state.hintsUsed++; }
     else flash('Hint: ' + HINTS[key][2]);
   });
-  bx += 78;
-  drawSmallButton(bx, by, 80, 30, 'Journal (J)', () => { state.journalOpen = !state.journalOpen; });
-  bx += 88;
-  drawSmallButton(bx, by, 70, 30, 'Pause (P)', () => { state.paused = !state.paused; });
-  bx += 78;
+  bx += 74;
+  drawSmallButton(bx, by, 76, 30, 'Journal', () => { state.journalOpen = !state.journalOpen; });
+  bx += 86;
+  drawSmallButton(bx, by, 64, 30, 'Pause', () => { state.paused = !state.paused; });
+  bx += 74;
   drawSmallButton(bx, by, 60, 30, audio.isMuted() ? 'Unmute' : 'Mute', () => { audio.setMuted(!audio.isMuted()); });
-  bx += 68;
-  drawSmallButton(bx, by, 70, 30, 'Restart', () => { resetToTitle(); });
+  bx += 70;
+  drawSmallButton(bx, by, 74, 30, 'Restart', () => { resetToTitle(); });
 
   if (state.journalOpen) {
     const jx = 20, jy = 70, jw = 520, jh = 560;
